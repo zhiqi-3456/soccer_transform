@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Choose a transfer target, manage player sales and submit your financial plan."
+  >
+
+  <title>Transfer Challenge | Behind the Transfer</title>
+
+  <link rel="stylesheet" href="challenge.css">
+  <script src="challenge.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <a class="logo" href="index.html">
+      <span class="logo-mark" aria-hidden="true">↗</span>
+      <span>BEHIND<br>THE TRANSFER.</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn</a>
+      <a href="challenge.html" aria-current="page">Challenge</a>
+    </nav>
+
+    <span class="header-note">Your club. Your decision.</span>
+  </header>
+
+  <main id="main">
+    <!-- GAME -->
+    <section id="game-screen" aria-labelledby="game-title">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">THE TRANSFER ROOM · NORTHBRIDGE FC</p>
+
+          <h1 id="game-title">
+            Make the signing.<br>
+            <span>Keep your job.</span>
+          </h1>
+
+          <p class="description">
+            Choose a transfer target, make room in the budget
+            and send your plan to the board.
+          </p>
+        </div>
+
+        <div class="club-badge" aria-hidden="true">
+          <strong>NFC</strong>
+          <small>NORTHBRIDGE FC</small>
+        </div>
+      </div>
+
+      <section class="mission" aria-labelledby="mission-title">
+        <div>
+          <p class="eyebrow">YOUR MISSION</p>
+          <h2 id="mission-title">Three conditions. One decision.</h2>
+        </div>
+
+        <ul>
+          <li>Sign one of the three transfer targets.</li>
+          <li>Keep projected cash at £0m or above.</li>
+          <li>Keep annual financial room at £0m or above.</li>
+        </ul>
+      </section>
+
+      <!-- CLUB FINANCES -->
+      <section class="overview" aria-labelledby="overview-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">READ THE BOOKS FIRST</p>
+            <h2 id="overview-title">Your starting position.</h2>
+          </div>
+
+          <p class="small">All figures are in GBP millions.</p>
+        </div>
+
+        <div class="overview-grid">
+          <article class="overview-card">
+            <span>Last season’s income</span>
+            <strong>£190m</strong>
+            <p>Including £15m in competition prizes.</p>
+          </article>
+
+          <article class="overview-card">
+            <span>Next season’s income</span>
+            <strong>£180m</strong>
+            <p>Prize income is forecast to fall to £5m.</p>
+          </article>
+
+          <article class="overview-card">
+            <span>Existing annual costs</span>
+            <strong>£170m</strong>
+            <p>£100m wages and £70m other costs.</p>
+          </article>
+
+          <article class="overview-card blue-card">
+            <span>Available annual room</span>
+            <strong>£10m</strong>
+            <p>Forecast income minus existing costs.</p>
+          </article>
+        </div>
+
+        <details class="income-details">
+          <summary>View income breakdown</summary>
+
+          <div class="table-scroll">
+            <table>
+              <caption class="sr-only">
+                Income last season and forecast for next season
+              </caption>
+
+              <thead>
+                <tr>
+                  <th scope="col">Source</th>
+                  <th scope="col">Last season</th>
+                  <th scope="col">Next season</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <th scope="row">Sponsorship</th>
+                  <td>£60m</td>
+                  <td>£60m</td>
+                </tr>
+                <tr>
+                  <th scope="row">Broadcasting</th>
+                  <td>£90m</td>
+                  <td>£90m</td>
+                </tr>
+                <tr>
+                  <th scope="row">Matchday</th>
+                  <td>£25m</td>
+                  <td>£25m</td>
+                </tr>
+                <tr>
+                  <th scope="row">Competition prizes</th>
+                  <td>£15m</td>
+                  <td>£5m</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <p class="cash-note">
+          <strong>Separate cash forecast: £35m.</strong>
+          This is the cash available after existing commitments,
+          before your transfer decisions. It is different from
+          the £10m annual financial room.
+        </p>
+      </section>
+
+      <!-- THREE TRANSFER TARGETS -->
+      <section class="targets-section" aria-labelledby="targets-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CHOOSE YOUR SIGNING</p>
+            <h2 id="targets-title">Three players. Different trade-offs.</h2>
+          </div>
+
+          <p class="small">Select one target at a time.</p>
+        </div>
+
+        <div class="target-grid" id="target-list">
+          <!-- Player cards are created by JavaScript. -->
+        </div>
+      </section>
+
+      <!-- FIVE SQUAD PLAYERS -->
+      <section class="squad-section" aria-labelledby="squad-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MAKE ROOM FOR THE DEAL</p>
+            <h2 id="squad-title">Your squad.</h2>
+          </div>
+
+          <p class="small">Five players available to sell.</p>
+        </div>
+
+        <div class="panel">
+          <div class="table-scroll">
+            <table class="squad-table">
+              <caption class="sr-only">
+                Player sale options. All amounts are in millions of pounds.
+              </caption>
+
+              <thead>
+                <tr>
+                  <th scope="col">Player</th>
+                  <th scope="col">Sale offer</th>
+                  <th scope="col">Book value</th>
+                  <th scope="col">Wages / year</th>
+                  <th scope="col">Decision</th>
+                </tr>
+              </thead>
+
+              <tbody id="squad-list">
+                <!-- Player rows are created by JavaScript. -->
+              </tbody>
+            </table>
+          </div>
+
+          <details class="help-note">
+            <summary>Why isn’t the sale price all profit?</summary>
+            <p>
+              Sale profit equals the offer minus the player’s remaining
+              book value. A £25m sale with £10m book value creates
+              £15m profit. Selling also saves wages in this scenario.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- LIVE FINANCIAL FEEDBACK -->
+      <section class="financial-panel" aria-labelledby="financial-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR PLAN, IN NUMBERS</p>
+            <h2 id="financial-title">Financial impact.</h2>
+          </div>
+
+          <p class="small">Updates with every decision.</p>
+        </div>
+
+        <div class="financial-grid">
+          <article class="financial-card">
+            <span>Projected cash</span>
+            <strong id="cash-value">£35m</strong>
+            <p class="status good" id="cash-status">✓ Within budget</p>
+          </article>
+
+          <article class="financial-card">
+            <span>Annual financial room</span>
+            <strong id="room-value">£10m</strong>
+            <p class="status good" id="room-status">✓ Within limit</p>
+          </article>
+
+          <article class="financial-card purple-card">
+            <span>Your signing</span>
+            <strong class="signing-name" id="signing-name">Not selected</strong>
+            <p class="small" id="signing-description">
+              Choose one transfer target.
+            </p>
+          </article>
+        </div>
+
+        <div class="breakdown">
+          <div>
+            <span>Starting annual room</span>
+            <strong>£10m</strong>
+          </div>
+
+          <div>
+            <span>Annual signing cost</span>
+            <strong id="annual-cost">£0m</strong>
+          </div>
+
+          <div>
+            <span>Profit from sales</span>
+            <strong id="sale-profit">£0m</strong>
+          </div>
+
+          <div>
+            <span>Annual wages saved</span>
+            <strong id="wages-saved">£0m</strong>
+          </div>
+        </div>
+
+        <p class="plan-feedback" id="plan-feedback">
+          Start by choosing a transfer target.
+        </p>
+      </section>
+
+      <div class="submit-bar">
+        <button class="text-button" id="reset-button" type="button">
+          Reset plan
+        </button>
+
+        <p id="plan-summary">0 signings · 0 sales</p>
+
+        <button class="button primary" id="submit-button" type="button">
+          Submit my plan
+        </button>
+      </div>
+
+      <p class="save-note" id="save-note"></p>
+
+      <p class="sr-only" id="announcement" role="status"></p>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="result-screen" aria-labelledby="result-title" hidden>
+      <!-- The verdict is created by JavaScript. -->
+    </section>
+
+    <details class="model-note">
+      <summary>About this teaching model</summary>
+
+      <p>
+        All players, clubs and figures are fictional. This challenge
+        uses an invented single-season break-even condition, not an
+        official UEFA or Premier League compliance test.
+      </p>
+
+      <p>
+        Sales happen at the start of the season. All sale receipts
+        arrive immediately, and a full year of wages is saved.
+        The model excludes taxes, agents’ fees, replacement players,
+        amortisation savings on sold players and future-season affordability.
+      </p>
+
+      <p>
+        The verdict measures the three stated mission conditions.
+        It does not assess real managerial ability or sporting performance.
+      </p>
+    </details>
+  </main>
+
+  <footer class="footer">
+    <a href="index.html">BEHIND THE TRANSFER.</a>
+    <span>A fictional challenge · An educational experiment</span>
+  </footer>
+
+  <dialog id="decision-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading">
+      <p class="eyebrow">THE TRANSFER ROOM</p>
+
+      <button
+        class="close-button"
+        id="close-dialog"
+        type="button"
+        aria-label="Close dialog"
+      >
+        ×
+      </button>
+    </div>
+
+    <h2 id="dialog-title"></h2>
+    <div id="dialog-content"></div>
+    <div class="dialog-actions" id="dialog-actions"></div>
+  </dialog>
+</body>
+</html>
