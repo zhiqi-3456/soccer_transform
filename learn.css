@@ -531,6 +531,16 @@ main,
   text-decoration: none;
 }
 
+.cost-grid {
+  align-items: start;
+}
+
+.cost-grid > .cost-card {
+  align-self: start;
+  height: auto;
+  min-height: 0;
+}
+
 @media (max-width: 1050px) {
   .cost-grid {
     grid-template-columns: 1fr 1fr;
