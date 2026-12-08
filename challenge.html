@@ -15,62 +15,6 @@
   <script src="challenge.js" defer></script>
 </head>
 
-<!-- Floating live overview -->
-<aside class="live-overview" id="live-overview"
-       aria-label="Live team and financial overview">
-
-  <div class="live-overview__header">
-    <div>
-      <span class="live-overview__eyebrow">YOUR TRANSFER PLAN</span>
-      <h2>Live overview</h2>
-    </div>
-
-    <button
-      type="button"
-      id="overview-toggle"
-      class="overview-toggle"
-      aria-expanded="true"
-      aria-controls="overview-content"
-    >
-      Minimize
-    </button>
-  </div>
-
-  <div id="overview-content">
-    <div class="overview-metrics">
-
-      <div class="overview-metric" id="floating-rating-card">
-        <span class="overview-label">Team rating</span>
-        <strong id="floating-rating">—</strong>
-        <span class="overview-detail" id="floating-rating-detail">
-          Minimum 80.0
-        </span>
-      </div>
-
-      <div class="overview-metric" id="floating-cash-card">
-        <span class="overview-label">Cash left</span>
-        <strong id="floating-cash">—</strong>
-        <span class="overview-detail" id="floating-cash-detail">
-          Minimum £0m
-        </span>
-      </div>
-
-      <div class="overview-metric" id="floating-room-card">
-        <span class="overview-label">Annual room</span>
-        <strong id="floating-room">—</strong>
-        <span class="overview-detail" id="floating-room-detail">
-          Minimum £0m
-        </span>
-      </div>
-
-    </div>
-
-    <p class="overview-summary" id="floating-summary">
-      Choose a player to begin.
-    </p>
-  </div>
-</aside>
-
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -120,11 +64,12 @@
         </div>
 
         <ul>
-  <li>Sign one of the three transfer targets.</li>
-  <li>Keep projected cash at £0m or above.</li>
-  <li>Keep annual financial room at £0m or above.</li>
-  <li>Reach a team rating of at least 80.0.</li>
-</ul>
+            <li>Complete at least one signing. Multiple signings are allowed.</li>
+            <li>Keep projected cash at £0m or above.</li>
+            <li>Keep annual financial room at £0m or above.</li>
+            <li>Reach a team rating of at least 82.0.</li>
+            <li>Keep at least five players, including a forward, a midfielder and a defender.</li>
+        </ul>
       </section>
 
       <!-- CLUB FINANCES -->
@@ -220,10 +165,12 @@
         <div class="section-heading">
           <div>
             <p class="eyebrow">CHOOSE YOUR SIGNING</p>
-            <h2 id="targets-title">Three players. Different trade-offs.</h2>
+            <h2 id="targets-title">Six players. Build your transfer plan.</h2>
           </div>
 
-          <p class="small">Select one target at a time.</p>
+          <p class="small">
+  Add multiple signings. Every deal affects your budget.
+          </p>
         </div>
 
         <div class="target-grid" id="target-list">
@@ -239,7 +186,9 @@
             <h2 id="squad-title">Your squad.</h2>
           </div>
 
-          <p class="small">Five players available to sell.</p>
+          <p class="small">
+  Eight players available to sell. Keep your squad competitive.
+          </p>
         </div>
 
         <div class="panel">
@@ -292,44 +241,54 @@
   <div class="team-rating-grid">
     <div class="rating-stat">
       <span>Starting team rating</span>
-      <strong>78.6</strong>
+      <strong id="starting-rating">79.4</strong>
     </div>
 
     <div class="rating-stat current-rating">
       <span>Your projected rating</span>
-      <strong id="team-rating-value">78.6</strong>
+      <strong id="team-rating-value">79.4</strong>
       <span id="team-rating-change">No change</span>
     </div>
 
     <div class="rating-stat">
       <span>Board’s minimum</span>
-      <strong>80.0</strong>
+      <strong>82.0</strong>
+
       <span class="status bad" id="team-rating-status">
-        ! Below target
+        ! Below team target
       </span>
     </div>
   </div>
 
   <p class="team-feedback" id="team-feedback">
-    Improve the squad while staying within the financial limits.
+    Improve your best-five rating while staying within the financial limits.
+  </p>
+
+  <p class="team-feedback" id="squad-health">
+    Eight players in your squad.
   </p>
 
   <details class="rating-help">
-    <summary>How is team rating calculated?</summary>
+    <summary>How are rating and squad balance calculated?</summary>
 
     <p>
-      Team rating is the average of five squad slots.
-      Each sold player is replaced by a 68-rated academy player.
-      Your new signing replaces the lowest-rated player in that
-      updated lineup.
+      Team rating is the average rating of your five highest-rated
+      players after all planned transfers. Empty slots count as zero.
+      Signing a substitute does not lower this average.
     </p>
 
     <p>
-      A retained player replaced in the lineup stays at the club:
-      you receive no sale income and still pay their wages.
-      Academy players are assumed to be already funded.
-      This simplified model does not account for positions,
-      chemistry or injuries.
+      You must also retain at least five players, including one forward,
+      one midfielder and one defender. Strikers and wingers count as
+      forwards. Position coverage is checked across the full squad,
+      separately from the best-five rating.
+    </p>
+
+    <p>
+      Retained substitutes still receive their wages.
+      There are no automatic academy replacements.
+      This simplified model does not simulate chemistry, injuries
+      or match results.
     </p>
   </details>
 </section>
@@ -359,10 +318,10 @@
           </article>
 
           <article class="financial-card purple-card">
-            <span>Your signing</span>
+            <span>Your signings</span>
             <strong class="signing-name" id="signing-name">Not selected</strong>
             <p class="small" id="signing-description">
-              Choose one transfer target.
+              Choose one or more transfer targets.
             </p>
           </article>
         </div>
@@ -417,27 +376,40 @@
     </section>
 
     <details class="model-note">
-      <summary>About this teaching model</summary>
+  <summary>About this teaching model</summary>
 
-      <p>
-        All players, clubs and figures are fictional. This challenge
-        uses an invented single-season break-even condition, not an
-        official UEFA or Premier League compliance test.
-      </p>
+  <p>
+    All players, clubs and figures are fictional. This challenge uses
+    an invented single-season break-even condition, not an official
+    UEFA or Premier League compliance test.
+  </p>
 
-      <p>
-        Sales happen at the start of the season. All sale receipts
-        arrive immediately, and a full year of wages is saved.
-        The model excludes taxes, agents’ fees, replacement players,
-        amortisation savings on sold players and future-season affordability.
-      </p>
+  <p>
+    Signing costs are added together. Cash costs include this season’s
+    transfer instalments and a full year of new wages. Annual costs
+    include transfer-fee amortisation and new wages.
+  </p>
 
-      <p>
-  The verdict checks four game conditions, including a simplified
-  team-rating target. It does not assess real managerial ability
-  or predict actual match results.
-</p>
-    </details>
+  <p>
+    Sales happen at the start of the season. All sale receipts arrive
+    immediately, and a full year of wages is saved. Sale profit equals
+    the sale offer minus the remaining book value.
+  </p>
+
+  <p>
+    The model excludes taxes, agents’ fees, amortisation savings on
+    sold players and future-season affordability. Existing club costs
+    include commitments beyond the eight players available to sell.
+  </p>
+
+  <p>
+    The verdict checks five conditions: at least one signing,
+    non-negative cash, non-negative annual financial room,
+    a best-five rating of at least 82.0, and a squad of at least five
+    players covering forward, midfield and defence.
+    It does not assess real managerial ability or predict match results.
+  </p>
+</details>
   </main>
 
   <footer class="footer">
@@ -463,5 +435,60 @@
     <div id="dialog-content"></div>
     <div class="dialog-actions" id="dialog-actions"></div>
   </dialog>
+  <!-- Floating live overview -->
+<aside class="live-overview" id="live-overview"
+       aria-label="Live team and financial overview">
+
+  <div class="live-overview__header">
+    <div>
+      <span class="live-overview__eyebrow">YOUR TRANSFER PLAN</span>
+      <h2>Live overview</h2>
+    </div>
+
+    <button
+      type="button"
+      id="overview-toggle"
+      class="overview-toggle"
+      aria-expanded="true"
+      aria-controls="overview-content"
+    >
+      Minimize
+    </button>
+  </div>
+
+  <div id="overview-content">
+    <div class="overview-metrics">
+
+      <div class="overview-metric" id="floating-rating-card">
+        <span class="overview-label">Team rating</span>
+        <strong id="floating-rating">—</strong>
+        <span class="overview-detail" id="floating-rating-detail">
+          Minimum 82.0
+        </span>
+      </div>
+
+      <div class="overview-metric" id="floating-cash-card">
+        <span class="overview-label">Cash left</span>
+        <strong id="floating-cash">—</strong>
+        <span class="overview-detail" id="floating-cash-detail">
+          Minimum £0m
+        </span>
+      </div>
+
+      <div class="overview-metric" id="floating-room-card">
+        <span class="overview-label">Annual room</span>
+        <strong id="floating-room">—</strong>
+        <span class="overview-detail" id="floating-room-detail">
+          Minimum £0m
+        </span>
+      </div>
+
+    </div>
+
+    <p class="overview-summary" id="floating-summary">
+      Choose a player to begin.
+    </p>
+  </div>
+</aside>
 </body>
 </html>
