@@ -1,5 +1,14 @@
-const DEFAULT_AVATAR =
-  "https://pic.pngsucai.com/00/93/55/c3451b215d3b63e1.webp";
+  const PLAYER_PORTRAITS = {
+  lucas: "./images/player-portraits/lucas-moreno.png",
+  ethan: "./images/player-portraits/ethan-brooks.png",
+  mateo: "./images/player-portraits/mateo-silva.png",
+
+  reed: "./images/player-portraits/alex-reed.png",
+  costa: "./images/player-portraits/daniel-costa.png",
+  walker: "./images/player-portraits/sam-walker.png",
+  park: "./images/player-portraits/noah-park.png",
+  bennett: "./images/player-portraits/oliver-bennett.png"
+};
 
 /* =========================
    Three transfer targets
@@ -221,14 +230,18 @@ function avatarMarkup(player, large = false) {
     .map((part) => part[0])
     .join("");
 
+  // Use the larger Lucas portrait on his transfer target card.
+  const portrait = player.id === "lucas" && large
+    ? "./images/player-portraits/lucas-moreno-large.png"
+    : PLAYER_PORTRAITS[player.id];
+
   return `
     <div class="avatar-wrap ${large ? "target-avatar" : ""}">
       <img
-        src="${DEFAULT_AVATAR}"
+        src="${portrait}"
         alt=""
         width="${large ? 90 : 48}"
         height="${large ? 90 : 48}"
-        referrerpolicy="no-referrer"
       >
 
       <span class="avatar-fallback" aria-hidden="true" hidden>
@@ -237,6 +250,7 @@ function avatarMarkup(player, large = false) {
     </div>
   `;
 }
+
 
 function setUpImageFallbacks() {
   document.querySelectorAll(".avatar-wrap img").forEach((image) => {
