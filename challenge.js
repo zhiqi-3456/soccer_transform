@@ -24,73 +24,87 @@ const targets = [
     id: "lucas",
     name: "Lucas Moreno",
     position: "Striker",
-    age: 24,
-    rating: 86,
-    fee: 60,
+    age: 27,
+    rating: 88,
+    fee: 75,
     years: 5,
-    wages: 7,
-    paymentNow: 30
+    wages: 9,
+    paymentNow: 40,
+    profile: "Prime-age star",
+    scouting:
+      "Elite immediate quality, with a premium transfer fee and a major wage commitment."
   },
   {
     id: "ethan",
     name: "Ethan Brooks",
     position: "Midfielder",
-    age: 26,
-    rating: 83,
-    fee: 40,
-    years: 5,
-    wages: 5,
-    paymentNow: 24
+    age: 34,
+    rating: 85,
+    fee: 14,
+    years: 2,
+    wages: 8,
+    paymentNow: 14,
+    profile: "Experienced playmaker",
+    scouting:
+      "A low transfer fee buys proven quality, but high wages and a short contract make his annual cost substantial."
   },
   {
     id: "mateo",
     name: "Mateo Silva",
     position: "Defender",
-    age: 23,
-    rating: 85,
-    fee: 50,
+    age: 20,
+    rating: 79,
+    fee: 42,
     years: 5,
-    wages: 6,
-    paymentNow: 28
+    wages: 3,
+    paymentNow: 25,
+    profile: "High-potential defender",
+    scouting:
+      "His price reflects expected future development. Current ability is modest for the fee; growth is not simulated in this challenge."
   },
   {
     id: "james",
     name: "James Carter",
     position: "Forward",
-    age: 25,
+    age: 26,
     rating: 82,
-    fee: 32,
+    fee: 28,
     years: 4,
     wages: 4,
-    paymentNow: 20
+    paymentNow: 18,
+    profile: "Reliable first-team option",
+    scouting:
+      "A balanced signing with useful immediate quality, a moderate fee and manageable wages."
   },
   {
     id: "leo",
     name: "Leo Martins",
     position: "Midfielder",
-    age: 22,
-    rating: 80,
-    fee: 24,
-    years: 4,
-    wages: 3,
-    paymentNow: 16
+    age: 18,
+    rating: 76,
+    fee: 32,
+    years: 5,
+    wages: 2,
+    paymentNow: 20,
+    profile: "Expensive prospect",
+    scouting:
+      "Low wages, but a sizeable fee for an unproven player. You pay for potential that does not increase his rating this season."
   },
   {
     id: "ryan",
     name: "Ryan Shaw",
     position: "Defender",
-    age: 28,
-    rating: 81,
-    fee: 20,
-    years: 4,
-    wages: 3,
-    paymentNow: 15
+    age: 33,
+    rating: 83,
+    fee: 9,
+    years: 2,
+    wages: 5,
+    paymentNow: 9,
+    profile: "Veteran defender",
+    scouting:
+      "Affordable immediate reinforcement. His wages and two-year contract mean the low fee is only part of the cost."
   }
 ];
-
-/* =========================
-   Eight current squad players
-========================= */
 
 const squad = [
   {
@@ -99,37 +113,37 @@ const squad = [
     position: "Midfielder",
     age: 27,
     rating: 82,
-    offer: 24,
-    bookValue: 14,
+    offer: 28,
+    bookValue: 16,
     wages: 4
   },
   {
     id: "costa",
     name: "Daniel Costa",
     position: "Defender",
-    age: 25,
+    age: 22,
     rating: 79,
-    offer: 18,
-    bookValue: 10,
+    offer: 32,
+    bookValue: 20,
     wages: 3
   },
   {
     id: "walker",
     name: "Sam Walker",
     position: "Forward",
-    age: 29,
-    rating: 81,
-    offer: 22,
-    bookValue: 12,
-    wages: 4
+    age: 34,
+    rating: 84,
+    offer: 10,
+    bookValue: 3,
+    wages: 7
   },
   {
     id: "park",
     name: "Noah Park",
     position: "Winger",
-    age: 22,
+    age: 20,
     rating: 76,
-    offer: 12,
+    offer: 24,
     bookValue: 8,
     wages: 2
   },
@@ -137,40 +151,40 @@ const squad = [
     id: "bennett",
     name: "Oliver Bennett",
     position: "Defender",
-    age: 30,
-    rating: 75,
-    offer: 10,
-    bookValue: 5,
-    wages: 2
+    age: 33,
+    rating: 81,
+    offer: 7,
+    bookValue: 2,
+    wages: 5
   },
   {
     id: "hughes",
     name: "Ben Hughes",
     position: "Defender",
     age: 24,
-    rating: 78,
-    offer: 14,
-    bookValue: 12,
+    rating: 77,
+    offer: 18,
+    bookValue: 14,
     wages: 2
   },
   {
     id: "evans",
     name: "Max Evans",
     position: "Midfielder",
-    age: 21,
-    rating: 77,
-    offer: 16,
-    bookValue: 13,
-    wages: 2
+    age: 19,
+    rating: 74,
+    offer: 20,
+    bookValue: 5,
+    wages: 1
   },
   {
     id: "cole",
     name: "Jamie Cole",
     position: "Forward",
-    age: 28,
-    rating: 74,
-    offer: 8,
-    bookValue: 7,
+    age: 30,
+    rating: 72,
+    offer: 4,
+    bookValue: 3,
     wages: 2
   }
 ];
@@ -184,7 +198,7 @@ const STARTING_ROOM = 10;
 const REQUIRED_TEAM_RATING = 82;
 const MINIMUM_SQUAD_SIZE = 5;
 
-const STORAGE_KEY = "btt-multiple-signings-v3";
+const STORAGE_KEY = "btt-multiple-signings-v4";
 
 const $ = (id) => document.getElementById(id);
 
@@ -494,6 +508,11 @@ function buildTargets() {
         <p class="target-subtitle">
           ${player.position} · Age ${player.age}
         </p>
+
+        <div class="player-profile">
+  <span class="profile-tag">${player.profile}</span>
+  <p>${player.scouting}</p>
+</div>
 
         <dl class="target-stats">
           <div>

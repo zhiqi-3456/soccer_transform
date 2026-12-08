@@ -1507,3 +1507,29 @@ body {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* Player profile and scouting notes */
+.player-profile {
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid #d7e2ed;
+  border-radius: 12px;
+  background: #f4f8fc;
+}
+
+.profile-tag {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #e4eef8;
+  color: #1c2c5b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.player-profile p {
+  margin: 10px 0 0;
+  color: #59677e;
+  font-size: 13px;
+  line-height: 1.6;
+}
