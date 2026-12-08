@@ -1,0 +1,1043 @@
+/* =========================
+   Design tokens
+========================= */
+
+:root {
+  --purple: #37003c;
+  --navy: #1c2c5b;
+  --sky: #6cabdd;
+  --blue: #347ba9;
+
+  --muted: #59677e;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --border: #d7e2ed;
+
+  --pitch-light: #abd8e7;
+  --pitch-dark: #9bcddd;
+  --pitch-line: rgba(255, 255, 255, 0.9);
+}
+
+/* =========================
+   Base
+========================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--navy);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 5px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 10px;
+  left: 16px;
+  z-index: 10;
+
+  padding: 12px 16px;
+
+  color: white;
+  background: var(--purple);
+  border-radius: 8px;
+
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* =========================
+   Page frame
+========================= */
+
+.home-page {
+  width: min(100%, 1600px);
+  min-height: 100svh;
+  margin-inline: auto;
+
+  padding: clamp(12px, 1.8vw, 26px);
+
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(14px, 2vh, 24px);
+}
+
+/* =========================
+   Header
+========================= */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  min-height: 72px;
+  padding: 16px 26px;
+
+  background: var(--surface);
+  border: 1px solid #e5ebf1;
+  border-radius: 18px;
+
+  box-shadow: 0 3px 12px rgb(28 44 91 / 5%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+
+  min-width: 0;
+  text-decoration: none;
+}
+
+.brand-name {
+  color: var(--navy);
+  font-size: clamp(16px, 1.8vw, 27px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.7px;
+}
+
+.brand-mark {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+  padding-inline: 5px;
+}
+
+.brand-mark span {
+  display: block;
+  width: 10px;
+  height: 29px;
+  background: #4c9bd0;
+  transform: skewX(-18deg);
+  border-radius: 1px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  flex-shrink: 0;
+}
+
+.main-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 44px;
+  padding: 7px 0;
+
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.main-nav a[aria-current="page"]::after {
+  content: "";
+
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 4px;
+
+  background: var(--sky);
+  border-radius: 4px;
+}
+
+.main-nav a:hover {
+  color: var(--blue);
+}
+
+/* =========================
+   Main layout
+========================= */
+
+.home-main {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-content: center;
+  gap: clamp(20px, 3vh, 36px);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.hero-copy {
+  min-width: 0;
+  padding-left: 10px;
+}
+
+.eyebrow {
+  margin: 0 0 clamp(20px, 3vh, 36px);
+
+  color: var(--navy);
+  font-size: clamp(11px, 1.1vw, 16px);
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  line-height: 1.5;
+}
+
+.hero-copy h1 {
+  margin: 0;
+
+  color: var(--purple);
+  font-size: clamp(38px, 4.1vw, 66px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+
+.hero-copy h1 span {
+  display: block;
+  margin-top: 10px;
+  color: var(--blue);
+}
+
+.hero-description {
+  max-width: 540px;
+  margin: clamp(20px, 3vh, 32px) 0 0;
+
+  font-size: clamp(16px, 1.45vw, 22px);
+  line-height: 1.65;
+}
+
+.hero-accent {
+  display: block;
+
+  width: 90px;
+  height: 5px;
+  margin-top: clamp(22px, 3.5vh, 40px);
+
+  background: #4c9bd0;
+  border-radius: 4px;
+}
+
+/* =========================
+   Right visual column
+========================= */
+
+.hero-visual {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* =========================
+   Trophy photograph
+========================= */
+
+.trophy-photo {
+  position: relative;
+
+  height: clamp(210px, 31vh, 360px);
+  margin: 0;
+
+  overflow: hidden;
+  border-radius: 20px;
+  background: #dceaf3;
+}
+
+.trophy-photo > img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 36%;
+}
+
+.trophy-photo figcaption {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+
+  max-width: calc(100% - 28px);
+  padding: 8px 12px;
+
+  color: white;
+  background: var(--navy);
+  border-radius: 9px;
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.photo-fallback {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+  text-align: center;
+
+  background:
+    radial-gradient(circle at 70% 20%, #c5e5f5, transparent 65%),
+    #dceaf3;
+}
+
+.photo-fallback > span {
+  color: var(--blue);
+  font-size: 64px;
+  font-weight: 800;
+}
+
+.photo-fallback p {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* =========================
+   Pitch + player card
+========================= */
+
+.transfer-scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  min-height: 156px;
+}
+
+/* Pitch occupies the left side behind the card. */
+.pitch {
+  position: absolute;
+  inset: 6px auto 6px 0;
+  width: 65%;
+
+  overflow: hidden;
+  border-radius: 17px;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--pitch-light) 0%,
+      var(--pitch-light) 12.5%,
+      var(--pitch-dark) 12.5%,
+      var(--pitch-dark) 25%
+    );
+}
+
+.pitch-boundary {
+  position: absolute;
+  inset: 14px;
+
+  border: 2px solid var(--pitch-line);
+}
+
+.halfway-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+
+  border-left: 2px solid var(--pitch-line);
+}
+
+.centre-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 56px;
+  height: 56px;
+
+  border: 2px solid var(--pitch-line);
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+.centre-spot,
+.penalty-spot {
+  position: absolute;
+
+  width: 4px;
+  height: 4px;
+
+  background: var(--pitch-line);
+  border-radius: 50%;
+}
+
+.centre-spot {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.penalty-area {
+  position: absolute;
+  top: 18%;
+
+  width: 17%;
+  height: 64%;
+
+  border: 2px solid var(--pitch-line);
+}
+
+.penalty-area-left {
+  left: -2px;
+}
+
+.penalty-area-right {
+  right: -2px;
+}
+
+.goal-area {
+  position: absolute;
+  top: 33%;
+
+  width: 7%;
+  height: 34%;
+
+  border: 2px solid var(--pitch-line);
+}
+
+.goal-area-left {
+  left: -2px;
+}
+
+.goal-area-right {
+  right: -2px;
+}
+
+.penalty-spot {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.penalty-spot-left {
+  left: 12%;
+}
+
+.penalty-spot-right {
+  right: 12%;
+}
+
+/* =========================
+   Lucas card
+========================= */
+
+.player-card {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 14px;
+
+  width: 75%;
+  min-height: 156px;
+  padding: 12px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  box-shadow: 0 7px 18px rgb(28 44 91 / 11%);
+}
+
+.player-portrait {
+  position: relative;
+  min-height: 130px;
+
+  overflow: hidden;
+  border-radius: 11px;
+
+  background: #d9ecf8;
+}
+
+.player-portrait img {
+  width: 100%;
+  height: 100%;
+
+  position: absolute;
+  inset: 0;
+
+  object-fit: cover;
+  object-position: center top;
+}
+
+.portrait-fallback {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--navy);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.player-information {
+  min-width: 0;
+  align-self: center;
+}
+
+.player-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.player-label {
+  margin: 0 0 4px;
+
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+.player-heading h2 {
+  margin: 0;
+
+  color: var(--navy);
+  font-size: clamp(16px, 1.5vw, 23px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.rating {
+  flex-shrink: 0;
+  padding: 5px 7px;
+
+  color: white;
+  background: var(--navy);
+  border-radius: 8px;
+
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.player-accent {
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 9px 0 12px;
+
+  background: var(--sky);
+  border-radius: 4px;
+}
+
+.player-finances {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+}
+
+.player-finances > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.player-finances dt {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.player-finances dd {
+  margin: 0;
+  padding: 4px 7px;
+
+  color: var(--navy);
+  background: #e9f0f6;
+  border-radius: 6px;
+
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================
+   Main navigation cards
+========================= */
+
+.route-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.route-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  min-width: 0;
+  min-height: 108px;
+  padding: 22px 24px;
+
+  border: 1px solid #cbd8e5;
+  border-radius: 17px;
+
+  text-decoration: none;
+}
+
+.route-learn {
+  color: var(--navy);
+  background: var(--surface);
+}
+
+.route-challenge {
+  color: white;
+  background: var(--purple);
+  border-color: var(--purple);
+}
+
+.route-number {
+  flex-shrink: 0;
+  padding-right: 18px;
+  border-right: 1px solid #cbd8e5;
+
+  color: var(--blue);
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.route-challenge .route-number {
+  color: white;
+  border-right-color: #86618b;
+}
+
+.route-copy {
+  min-width: 0;
+}
+
+.route-copy h2 {
+  margin: 0 0 6px;
+
+  font-size: clamp(19px, 1.8vw, 27px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.route-copy p {
+  margin: 0;
+
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.route-challenge .route-copy p {
+  color: #e7dce9;
+}
+
+.route-arrow {
+  flex-shrink: 0;
+  margin-left: auto;
+
+  color: var(--blue);
+  font-size: 32px;
+  line-height: 1;
+}
+
+.route-challenge .route-arrow {
+  color: white;
+}
+
+.route-learn:hover {
+  background: #edf5fb;
+  border-color: var(--sky);
+}
+
+.route-challenge:hover {
+  background: #4b1450;
+}
+
+/* =========================
+   Footer
+========================= */
+
+.site-footer {
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+  padding: 0 8px 2px;
+
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* =========================
+   Compact laptop screens
+========================= */
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .home-page {
+    padding: 14px 20px;
+    gap: 14px;
+  }
+
+  .site-header {
+    min-height: 62px;
+    padding: 8px 22px;
+  }
+
+  .home-main {
+    gap: 18px;
+  }
+
+  .eyebrow {
+    margin-bottom: 18px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(36px, 4vw, 56px);
+  }
+
+  .hero-description {
+    margin-top: 18px;
+    font-size: 17px;
+  }
+
+  .hero-accent {
+    margin-top: 22px;
+  }
+
+  .trophy-photo {
+    height: clamp(185px, 29vh, 230px);
+  }
+
+  .hero-visual {
+    gap: 12px;
+  }
+
+  .route-card {
+    min-height: 94px;
+    padding: 17px 20px;
+  }
+}
+
+/* =========================
+   Medium-width desktops
+========================= */
+
+@media (min-width: 901px) and (max-width: 1150px) {
+  .player-card {
+    width: 85%;
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .player-heading h2 {
+    font-size: 17px;
+  }
+
+  .player-label {
+    font-size: 9px;
+  }
+
+  .route-card {
+    gap: 14px;
+    padding-inline: 17px;
+  }
+
+  .route-number {
+    padding-right: 12px;
+  }
+
+  .route-arrow {
+    font-size: 26px;
+  }
+}
+
+/* =========================
+   Tablets and mobile
+========================= */
+
+@media (max-width: 900px) {
+  .home-page {
+    min-height: 100svh;
+    padding: 16px;
+    gap: 22px;
+  }
+
+  .site-header {
+    padding: 16px 18px;
+  }
+
+  .brand-name {
+    font-size: 18px;
+  }
+
+  .main-nav {
+    gap: 20px;
+  }
+
+  .main-nav a {
+    font-size: 14px;
+  }
+
+  .home-main {
+    gap: 26px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero-copy {
+    padding: 8px 4px 0;
+  }
+
+  .eyebrow {
+    margin-bottom: 18px;
+    font-size: 12px;
+  }
+
+  .hero-copy h1 {
+    max-width: 680px;
+    font-size: clamp(38px, 6vw, 56px);
+  }
+
+  .hero-description {
+    max-width: 600px;
+    margin-top: 20px;
+    font-size: 17px;
+  }
+
+  .hero-accent {
+    margin-top: 20px;
+  }
+
+  .trophy-photo {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .player-card {
+    width: 65%;
+  }
+
+  .route-grid {
+    gap: 16px;
+  }
+
+  .route-card {
+    gap: 12px;
+    padding: 19px 16px;
+  }
+
+  .route-number {
+    padding-right: 12px;
+    font-size: 34px;
+  }
+
+  .route-copy h2 {
+    font-size: 20px;
+  }
+
+  .route-arrow {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand {
+    gap: 12px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .brand-mark span {
+    width: 8px;
+    height: 25px;
+  }
+
+  .main-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .main-nav a {
+    font-size: 15px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(36px, 8.5vw, 48px);
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .trophy-photo {
+    border-radius: 15px;
+  }
+
+  .trophy-photo figcaption {
+    bottom: 10px;
+    left: 10px;
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+
+  .transfer-scene {
+    min-height: 194px;
+    align-items: flex-end;
+    padding-top: 38px;
+  }
+
+  .pitch {
+    inset: 0 0 auto 0;
+    width: 100%;
+    height: 150px;
+  }
+
+  .player-card {
+    width: calc(100% - 20px);
+    margin-inline: auto;
+
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 11px;
+
+    min-height: 148px;
+    padding: 10px;
+  }
+
+  .player-portrait {
+    min-height: 126px;
+  }
+
+  .player-heading h2 {
+    font-size: 18px;
+  }
+
+  .player-label {
+    font-size: 9px;
+  }
+
+  .rating {
+    font-size: 19px;
+  }
+
+  .player-finances dt {
+    font-size: 12px;
+  }
+
+  .player-finances dd {
+    font-size: 14px;
+  }
+
+  .route-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .route-card {
+    min-height: 100px;
+    padding: 20px 18px;
+    gap: 15px;
+  }
+
+  .route-copy h2 {
+    font-size: 21px;
+  }
+
+  .route-copy p {
+    font-size: 13px;
+  }
+
+  .site-footer p {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .home-page {
+    padding: 10px;
+  }
+
+  .site-header {
+    padding-inline: 13px;
+  }
+
+  .brand-name {
+    font-size: 15px;
+  }
+
+  .player-card {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .player-heading h2 {
+    font-size: 16px;
+  }
+
+  .route-number {
+    font-size: 30px;
+  }
+
+  .route-copy h2 {
+    font-size: 19px;
+  }
+}
