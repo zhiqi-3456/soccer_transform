@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Discover the finances behind football transfers, then build your own squad in an interactive transfer challenge."
+  >
+
+  <title>Behind the Transfer | Home</title>
+
+  <link rel="stylesheet" href="styles/styles.css">
+  <script src="home.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">
+    Skip to content
+  </a>
+
+  <div class="home-page">
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Behind the Transfer home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+
+        <span class="brand-name">
+          BEHIND THE TRANSFER
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="learn.html">Learn</a>
+        <a href="challenge.html">Challenge</a>
+      </nav>
+    </header>
+
+    <main id="main" class="home-main">
+
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+
+        <!-- LEFT: INTRODUCTION -->
+        <div class="hero-copy">
+          <p class="eyebrow">
+            FOOTBALL. FINANCE. YOUR CALL.
+          </p>
+
+          <h1 id="hero-title">
+            Great teams start
+            <span>with smart decisions.</span>
+          </h1>
+
+          <p class="hero-description">
+            Discover the money behind the game — then take
+            your place in the transfer room.
+          </p>
+
+          <span class="hero-accent" aria-hidden="true"></span>
+        </div>
+
+        <!-- RIGHT: FOOTBALL VISUALS -->
+        <div class="hero-visual">
+
+          <!-- TROPHY PHOTO -->
+          <figure class="trophy-photo">
+            <img
+              id="trophy-image"
+              src="./images/city-trophy.jpg.jpg"
+              alt="Manchester City players celebrating with the Champions League trophy."
+              width="2001"
+              height="1126"
+              fetchpriority="high"
+            >
+
+            <div class="photo-fallback" id="trophy-fallback" hidden>
+              <span aria-hidden="true">2023</span>
+              <p>Manchester City · Champions of Europe</p>
+            </div>
+
+            <figcaption>
+              Manchester City · 2023
+            </figcaption>
+          </figure>
+
+          <!-- PITCH + PLAYER CARD -->
+          <div class="transfer-scene">
+
+            <!-- Decorative football pitch -->
+            <div class="pitch" aria-hidden="true">
+              <div class="pitch-boundary">
+                <span class="halfway-line"></span>
+                <span class="centre-circle"></span>
+                <span class="centre-spot"></span>
+
+                <span class="penalty-area penalty-area-left"></span>
+                <span class="penalty-area penalty-area-right"></span>
+
+                <span class="goal-area goal-area-left"></span>
+                <span class="goal-area goal-area-right"></span>
+
+                <span class="penalty-spot penalty-spot-left"></span>
+                <span class="penalty-spot penalty-spot-right"></span>
+              </div>
+            </div>
+
+            <!-- Fictional player example -->
+            <article class="player-card" aria-labelledby="player-name">
+
+              <div class="player-portrait">
+                <img
+                  id="lucas-image"
+                  src="./images/player-portraits/lucas-moreno-large.png"
+                  alt="Portrait of fictional footballer Lucas Moreno."
+                  width="240"
+                  height="300"
+                  decoding="async"
+                >
+
+                <span
+                  class="portrait-fallback"
+                  id="lucas-fallback"
+                  aria-hidden="true"
+                  hidden
+                >
+                  LM
+                </span>
+              </div>
+
+              <div class="player-information">
+                <div class="player-heading">
+                  <div>
+                    <p class="player-label">FICTIONAL TRANSFER TARGET</p>
+                    <h2 id="player-name">Lucas Moreno</h2>
+                  </div>
+
+                  <span class="rating" aria-label="Player rating: 88">
+                    88
+                  </span>
+                </div>
+
+                <span class="player-accent" aria-hidden="true"></span>
+
+                <dl class="player-finances">
+                  <div>
+                    <dt>Transfer fee</dt>
+                    <dd>£75m</dd>
+                  </div>
+
+                  <div>
+                    <dt>Annual wages</dt>
+                    <dd>£9m</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TWO MAIN ROUTES -->
+      <section class="route-grid" aria-label="Explore the website">
+
+        <a class="route-card route-learn" href="learn.html">
+          <span class="route-number" aria-hidden="true">01</span>
+
+          <div class="route-copy">
+            <h2>Understand the rules</h2>
+            <p>
+              Learn how transfers, wages and club finances work.
+            </p>
+          </div>
+
+          <span class="route-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="route-card route-challenge" href="challenge.html">
+          <span class="route-number" aria-hidden="true">02</span>
+
+          <div class="route-copy">
+            <h2>You make the call</h2>
+            <p>
+              Build your squad. Balance the books. Keep your job.
+            </p>
+          </div>
+
+          <span class="route-arrow" aria-hidden="true">→</span>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>A fictional football finance experience</p>
+    </footer>
+
+  </div>
+</body>
+</html>
