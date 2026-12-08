@@ -1260,3 +1260,177 @@ dialog::backdrop {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Reserve space so the floating panel does not cover the last content. */
+body {
+  padding-bottom: 260px;
+}
+
+.live-overview {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 100;
+
+  width: min(380px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 18px;
+
+  color: #1c2c5b;
+  background: #ffffff;
+  border: 1px solid #d7e2ed;
+  border-top: 4px solid #6cabdd;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgb(28 44 91 / 16%);
+}
+
+.live-overview__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.live-overview__eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  color: #59677e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.live-overview h2 {
+  margin: 0;
+  color: #37003c;
+  font-size: 20px;
+}
+
+.overview-toggle {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #d7e2ed;
+  border-radius: 10px;
+  background: #f3f7fb;
+  color: #1c2c5b;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.overview-toggle:hover {
+  background: #e6f0f8;
+}
+
+.overview-toggle:focus-visible {
+  outline: 3px solid #347ba9;
+  outline-offset: 3px;
+}
+
+.overview-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.overview-metric {
+  min-width: 0;
+  padding: 12px 8px;
+  border: 1px solid #d7e2ed;
+  border-radius: 12px;
+  background: #f4f8fc;
+}
+
+.overview-label,
+.overview-detail {
+  display: block;
+}
+
+.overview-label {
+  color: #59677e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.overview-metric strong {
+  display: block;
+  margin: 7px 0;
+  font-size: 24px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.overview-detail {
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Status is also written in text, not conveyed by color alone. */
+.overview-metric.is-pass {
+  background: #edf7f1;
+  border-color: #b8d9c5;
+}
+
+.overview-metric.is-pass strong,
+.overview-metric.is-pass .overview-detail {
+  color: #21633e;
+}
+
+.overview-metric.is-fail {
+  background: #fff1f1;
+  border-color: #efc5c5;
+}
+
+.overview-metric.is-fail strong,
+.overview-metric.is-fail .overview-detail {
+  color: #a12838;
+}
+
+.overview-summary {
+  margin: 12px 0 0;
+  color: #59677e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.live-overview.is-collapsed .live-overview__header {
+  margin-bottom: 0;
+}
+
+#overview-content[hidden] {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding-bottom: 280px;
+  }
+
+  .live-overview {
+    right: 12px;
+    left: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: auto;
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .live-overview__header {
+    margin-bottom: 10px;
+  }
+
+  .live-overview h2 {
+    font-size: 17px;
+  }
+
+  .overview-metric {
+    padding: 10px 7px;
+  }
+
+  .overview-metric strong {
+    font-size: 22px;
+  }
+}

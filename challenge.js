@@ -94,7 +94,7 @@ const squad = [
   {
     id: "bennett",
     name: "Oliver Bennett",
-    position: "Goalkeeper",
+    position: "Defender",
     age: 30,
     rating: 75,
     offer: 10,
@@ -481,6 +481,88 @@ function buildSquad() {
   });
 }
 
+function updateLiveOverview(result) {
+  const panel = document.getElementById("live-overview");
+
+  if (!panel) return;
+
+  const ratingPassed = result.teamRating >= REQUIRED_TEAM_RATING;
+  const cashPassed = result.cash >= 0;
+  const roomPassed = result.room >= 0;
+
+  document.getElementById("floating-rating").textContent =
+    formatRating(result.teamRating);
+
+  document.getElementById("floating-cash").textContent =
+    money(result.cash);
+
+  document.getElementById("floating-room").textContent =
+    money(result.room);
+
+  document.getElementById("floating-rating-detail").textContent =
+    `${ratingPassed ? "Met" : "Below target"} · Min ${formatRating(REQUIRED_TEAM_RATING)}`;
+
+  document.getElementById("floating-cash-detail").textContent =
+    cashPassed ? "Within budget" : "Over budget";
+
+  document.getElementById("floating-room-detail").textContent =
+    roomPassed ? "Within limit" : "Over limit";
+
+  const statuses = [
+    ["floating-rating-card", ratingPassed],
+    ["floating-cash-card", cashPassed],
+    ["floating-room-card", roomPassed]
+  ];
+
+  statuses.forEach(([id, passed]) => {
+    const card = document.getElementById(id);
+
+    card.classList.toggle("is-pass", passed);
+    card.classList.toggle("is-fail", !passed);
+  });
+
+  const summary = document.getElementById("floating-summary");
+
+  if (!result.target) {
+    summary.textContent = "Choose a signing to complete your plan.";
+  } else {
+    const passedCount = [ratingPassed, cashPassed, roomPassed]
+      .filter(Boolean).length;
+
+    summary.textContent =
+      passedCount === 3
+        ? "All 3 checks met. Ready to submit your plan."
+        : `${passedCount}/3 checks met. Adjust your signing or player sales.`;
+  }
+}
+
+function initializeLiveOverview() {
+  const panel = document.getElementById("live-overview");
+  const toggle = document.getElementById("overview-toggle");
+  const content = document.getElementById("overview-content");
+
+  if (!panel || !toggle || !content) return;
+
+  toggle.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    toggle.textContent = expanded ? "Expand" : "Minimize";
+
+    content.hidden = expanded;
+    panel.classList.toggle("is-collapsed", expanded);
+  });
+
+  updateLiveOverview(calculate());
+}
+
+/* Works whether this script loads before or after the HTML. */
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializeLiveOverview);
+} else {
+  initializeLiveOverview();
+}
+
 /* =========================
    Update live feedback
 ========================= */
@@ -488,6 +570,8 @@ function buildSquad() {
 function renderPlan() {
   const result = calculate();
 
+  updateLiveOverview(result);
+  
   document.querySelectorAll("[data-target]").forEach((button) => {
     const selected = button.dataset.target === plan.targetId;
 

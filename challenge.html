@@ -15,6 +15,62 @@
   <script src="challenge.js" defer></script>
 </head>
 
+<!-- Floating live overview -->
+<aside class="live-overview" id="live-overview"
+       aria-label="Live team and financial overview">
+
+  <div class="live-overview__header">
+    <div>
+      <span class="live-overview__eyebrow">YOUR TRANSFER PLAN</span>
+      <h2>Live overview</h2>
+    </div>
+
+    <button
+      type="button"
+      id="overview-toggle"
+      class="overview-toggle"
+      aria-expanded="true"
+      aria-controls="overview-content"
+    >
+      Minimize
+    </button>
+  </div>
+
+  <div id="overview-content">
+    <div class="overview-metrics">
+
+      <div class="overview-metric" id="floating-rating-card">
+        <span class="overview-label">Team rating</span>
+        <strong id="floating-rating">—</strong>
+        <span class="overview-detail" id="floating-rating-detail">
+          Minimum 80.0
+        </span>
+      </div>
+
+      <div class="overview-metric" id="floating-cash-card">
+        <span class="overview-label">Cash left</span>
+        <strong id="floating-cash">—</strong>
+        <span class="overview-detail" id="floating-cash-detail">
+          Minimum £0m
+        </span>
+      </div>
+
+      <div class="overview-metric" id="floating-room-card">
+        <span class="overview-label">Annual room</span>
+        <strong id="floating-room">—</strong>
+        <span class="overview-detail" id="floating-room-detail">
+          Minimum £0m
+        </span>
+      </div>
+
+    </div>
+
+    <p class="overview-summary" id="floating-summary">
+      Choose a player to begin.
+    </p>
+  </div>
+</aside>
+
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
