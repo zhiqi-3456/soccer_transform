@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Choose a transfer target, manage player sales and submit your financial plan."
+  >
+
+  <title>Transfer Challenge | Behind the Transfer</title>
+
+  <link rel="stylesheet" href="challenge.css">
+  <script src="challenge.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <a class="logo" href="index.html">
+      <span class="logo-mark" aria-hidden="true">↗</span>
+      <span>BEHIND<br>THE TRANSFER.</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn</a>
+      <a href="challenge.html" aria-current="page">Challenge</a>
+    </nav>
+
+    <span class="header-note">Your club. Your decision.</span>
+  </header>
+
+  <main id="main">
+    <!-- GAME -->
+    <section id="game-screen" aria-labelledby="game-title">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">THE TRANSFER ROOM · NORTHBRIDGE FC</p>
+
+          <h1 id="game-title">
+            Make the signing.<br>
+            <span>Keep your job.</span>
+          </h1>
+
+          <p class="description">
+            Choose a transfer target, make room in the budget
+            and send your plan to the board.
+          </p>
+        </div>
+
+        <figure class="manager-card">
+  <img
+    src="./images/manager.png"
+    alt="Portrait of the fictional Northbridge FC manager"
+    width="240"
+    height="240"
+  >
+
+  <figure class="manager-card">
+  <img
+    id="manager-photo"
+    src="./images/manager.png"
+    alt="Your manager portrait"
+    width="240"
+    height="240"
+  >
+
+  <figcaption>
+    <span class="manager-role">YOU ARE THE MANAGER</span>
+
+    <strong id="manager-display-name">
+      Northbridge Manager
+    </strong>
+
+    <span class="manager-club">Northbridge FC</span>
+
+    <button
+      class="manager-edit-button"
+      id="edit-manager-button"
+      type="button"
+    >
+      Edit profile
+    </button>
+  </figcaption>
+</figure>
+      </div>
+
+      <section class="mission" aria-labelledby="mission-title">
+        <div>
+          <p class="eyebrow">YOUR MISSION</p>
+          <h2 id="mission-title">Build a stronger, sustainable team.</h2>
+        </div>
+
+        <ul>
+            <li>Complete at least one signing. Multiple signings are allowed.</li>
+            <li>Keep projected cash at £0m or above.</li>
+            <li>Keep annual financial room at £0m or above.</li>
+            <li>Reach a team rating of at least 82.0.</li>
+            <li>Keep at least five players, including a forward, a midfielder and a defender.</li>
+        </ul>
+      </section>
+
+      <!-- CLUB FINANCES -->
+      <section class="overview" aria-labelledby="overview-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">READ THE BOOKS FIRST</p>
+            <h2 id="overview-title">Your starting position.</h2>
+          </div>
+
+          <p class="small">All figures are in GBP millions.</p>
+        </div>
+
+        <div class="overview-grid">
+          <article class="overview-card">
+            <span>Last season’s income</span>
+            <strong>£190m</strong>
+            <p>Including £15m in competition prizes.</p>
+          </article>
+
+          <article class="overview-card">
+            <span>Next season’s income</span>
+            <strong>£180m</strong>
+            <p>Prize income is forecast to fall to £5m.</p>
+          </article>
+
+          <article class="overview-card">
+            <span>Existing annual costs</span>
+            <strong>£170m</strong>
+            <p>£100m wages and £70m other costs.</p>
+          </article>
+
+          <article class="overview-card blue-card">
+            <span>Available annual room</span>
+            <strong>£10m</strong>
+            <p>Forecast income minus existing costs.</p>
+          </article>
+        </div>
+
+        <details class="income-details">
+          <summary>View income breakdown</summary>
+
+          <div class="table-scroll">
+            <table>
+              <caption class="sr-only">
+                Income last season and forecast for next season
+              </caption>
+
+              <thead>
+                <tr>
+                  <th scope="col">Source</th>
+                  <th scope="col">Last season</th>
+                  <th scope="col">Next season</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <th scope="row">Sponsorship</th>
+                  <td>£60m</td>
+                  <td>£60m</td>
+                </tr>
+                <tr>
+                  <th scope="row">Broadcasting</th>
+                  <td>£90m</td>
+                  <td>£90m</td>
+                </tr>
+                <tr>
+                  <th scope="row">Matchday</th>
+                  <td>£25m</td>
+                  <td>£25m</td>
+                </tr>
+                <tr>
+                  <th scope="row">Competition prizes</th>
+                  <td>£15m</td>
+                  <td>£5m</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <p class="cash-note">
+          <strong>Separate cash forecast: £35m.</strong>
+          This is the cash available after existing commitments,
+          before your transfer decisions. It is different from
+          the £10m annual financial room.
+        </p>
+      </section>
+
+      <!-- THREE TRANSFER TARGETS -->
+      <section class="targets-section" aria-labelledby="targets-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CHOOSE YOUR SIGNING</p>
+            <h2 id="targets-title">Six players. Build your transfer plan.</h2>
+          </div>
+
+          <p class="small">
+  Add multiple signings. Every deal affects your budget.
+          </p>
+        </div>
+
+        <div class="target-grid" id="target-list">
+          <!-- Player cards are created by JavaScript. -->
+        </div>
+      </section>
+
+      <!-- FIVE SQUAD PLAYERS -->
+      <section class="squad-section" aria-labelledby="squad-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MAKE ROOM FOR THE DEAL</p>
+            <h2 id="squad-title">Your squad.</h2>
+          </div>
+
+          <p class="small">
+  Eight players available to sell. Keep your squad competitive.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="table-scroll">
+            <table class="squad-table">
+              <caption class="sr-only">
+                Player sale options. All amounts are in millions of pounds.
+              </caption>
+
+              <thead>
+                <tr>
+                  <th scope="col">Player</th>
+                  <th scope="col">Rating</th>
+                  <th scope="col">Sale offer</th>
+                  <th scope="col">Book value</th>
+                  <th scope="col">Wages / year</th>
+                  <th scope="col">Decision</th>
+                </tr>
+              </thead>
+
+              <tbody id="squad-list">
+                <!-- Player rows are created by JavaScript. -->
+              </tbody>
+            </table>
+          </div>
+
+          <details class="help-note">
+            <summary>Why isn’t the sale price all profit?</summary>
+            <p>
+              Sale profit equals the offer minus the player’s remaining
+              book value. A £25m sale with £10m book value creates
+              £15m profit. Selling also saves wages in this scenario.
+            </p>
+          </details>
+        </div>
+      </section>
+      <!-- LIVE TEAM STRENGTH -->
+<section class="team-panel" aria-labelledby="team-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">MORE THAN BALANCING THE BOOKS</p>
+      <h2 id="team-title">Can this team compete?</h2>
+    </div>
+
+    <p class="small">
+      Financial stability matters. So does the team you leave behind.
+    </p>
+  </div>
+
+  <div class="team-rating-grid">
+    <div class="rating-stat">
+      <span>Starting team rating</span>
+     <strong id="team-rating-value">80.6</strong>
+    </div>
+
+    <div class="rating-stat current-rating">
+      <span>Your projected rating</span>
+      <strong id="team-rating-value">80.6</strong>
+      <span id="team-rating-change">No change</span>
+    </div>
+
+    <div class="rating-stat">
+      <span>Board’s minimum</span>
+      <strong>82.0</strong>
+
+      <span class="status bad" id="team-rating-status">
+        ! Below team target
+      </span>
+    </div>
+  </div>
+
+  <p class="team-feedback" id="team-feedback">
+    Improve your best-five rating while staying within the financial limits.
+  </p>
+
+  <p class="team-feedback" id="squad-health">
+    Eight players in your squad.
+  </p>
+
+  <details class="rating-help">
+    <summary>How are rating and squad balance calculated?</summary>
+
+    <p>
+      Team rating is the average rating of your five highest-rated
+      players after all planned transfers. Empty slots count as zero.
+      Signing a substitute does not lower this average.
+    </p>
+
+    <p>
+      You must also retain at least five players, including one forward,
+      one midfielder and one defender. Strikers and wingers count as
+      forwards. Position coverage is checked across the full squad,
+      separately from the best-five rating.
+    </p>
+
+    <p>
+      Retained substitutes still receive their wages.
+      There are no automatic academy replacements.
+      This simplified model does not simulate chemistry, injuries
+      or match results.
+    </p>
+  </details>
+</section>
+
+      <!-- LIVE FINANCIAL FEEDBACK -->
+      <section class="financial-panel" aria-labelledby="financial-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR PLAN, IN NUMBERS</p>
+            <h2 id="financial-title">Financial impact.</h2>
+          </div>
+
+          <p class="small">Updates with every decision.</p>
+        </div>
+
+        <div class="financial-grid">
+          <article class="financial-card">
+            <span>Projected cash</span>
+            <strong id="cash-value">£35m</strong>
+            <p class="status good" id="cash-status">✓ Within budget</p>
+          </article>
+
+          <article class="financial-card">
+            <span>Annual financial room</span>
+            <strong id="room-value">£10m</strong>
+            <p class="status good" id="room-status">✓ Within limit</p>
+          </article>
+
+          <article class="financial-card purple-card">
+            <span>Your signings</span>
+            <strong class="signing-name" id="signing-name">Not selected</strong>
+            <p class="small" id="signing-description">
+              Choose one or more transfer targets.
+            </p>
+          </article>
+        </div>
+
+        <div class="breakdown">
+          <div>
+            <span>Starting annual room</span>
+            <strong>£10m</strong>
+          </div>
+
+          <div>
+            <span>Annual signing cost</span>
+            <strong id="annual-cost">£0m</strong>
+          </div>
+
+          <div>
+            <span>Profit from sales</span>
+            <strong id="sale-profit">£0m</strong>
+          </div>
+
+          <div>
+            <span>Annual wages saved</span>
+            <strong id="wages-saved">£0m</strong>
+          </div>
+        </div>
+
+        <p class="plan-feedback" id="plan-feedback">
+          Start by choosing a transfer target.
+        </p>
+      </section>
+
+      <div class="submit-bar">
+        <button class="text-button" id="reset-button" type="button">
+          Reset plan
+        </button>
+
+        <p id="plan-summary">0 signings · 0 sales</p>
+
+        <button class="button primary" id="submit-button" type="button">
+          Submit my plan
+        </button>
+      </div>
+
+      <p class="save-note" id="save-note"></p>
+
+      <p class="sr-only" id="announcement" role="status"></p>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="result-screen" aria-labelledby="result-title" hidden>
+      <!-- The verdict is created by JavaScript. -->
+    </section>
+
+    <details class="model-note">
+  <summary>About this teaching model</summary>
+
+  <p>
+    All players, clubs and figures are fictional. This challenge uses
+    an invented single-season break-even condition, not an official
+    UEFA or Premier League compliance test.
+  </p>
+
+  <p>
+    Signing costs are added together. Cash costs include this season’s
+    transfer instalments and a full year of new wages. Annual costs
+    include transfer-fee amortisation and new wages.
+  </p>
+
+  <p>
+    Sales happen at the start of the season. All sale receipts arrive
+    immediately, and a full year of wages is saved. Sale profit equals
+    the sale offer minus the remaining book value.
+  </p>
+
+  <p>
+    The model excludes taxes, agents’ fees, amortisation savings on
+    sold players and future-season affordability. Existing club costs
+    include commitments beyond the eight players available to sell.
+  </p>
+
+  <p>
+    The verdict checks five conditions: at least one signing,
+    non-negative cash, non-negative annual financial room,
+    a best-five rating of at least 82.0, and a squad of at least five
+    players covering forward, midfield and defence.
+    It does not assess real managerial ability or predict match results.
+  </p>
+</details>
+  </main>
+
+  <footer class="footer">
+    <a href="index.html">BEHIND THE TRANSFER.</a>
+    <span>A fictional challenge · An educational experiment</span>
+  </footer>
+
+  <dialog id="decision-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading">
+      <p class="eyebrow">THE TRANSFER ROOM</p>
+
+      <button
+        class="close-button"
+        id="close-dialog"
+        type="button"
+        aria-label="Close dialog"
+      >
+        ×
+      </button>
+    </div>
+
+    <h2 id="dialog-title"></h2>
+    <div id="dialog-content"></div>
+    <div class="dialog-actions" id="dialog-actions"></div>
+  </dialog>
+  <!-- Floating live overview -->
+<aside class="live-overview" id="live-overview"
+       aria-label="Live team and financial overview">
+
+  <div class="live-overview__header">
+    <div>
+      <span class="live-overview__eyebrow">YOUR TRANSFER PLAN</span>
+      <h2>Live overview</h2>
+    </div>
+
+    <button
+      type="button"
+      id="overview-toggle"
+      class="overview-toggle"
+      aria-expanded="true"
+      aria-controls="overview-content"
+    >
+      Minimize
+    </button>
+  </div>
+
+  <div id="overview-content">
+    <div class="overview-metrics">
+
+      <div class="overview-metric" id="floating-rating-card">
+        <span class="overview-label">Team rating</span>
+        <strong id="floating-rating">—</strong>
+        <span class="overview-detail" id="floating-rating-detail">
+          Minimum 82.0
+        </span>
+      </div>
+
+      <div class="overview-metric" id="floating-cash-card">
+        <span class="overview-label">Cash left</span>
+        <strong id="floating-cash">—</strong>
+        <span class="overview-detail" id="floating-cash-detail">
+          Minimum £0m
+        </span>
+      </div>
+
+      <div class="overview-metric" id="floating-room-card">
+        <span class="overview-label">Annual room</span>
+        <strong id="floating-room">—</strong>
+        <span class="overview-detail" id="floating-room-detail">
+          Minimum £0m
+        </span>
+      </div>
+
+    </div>
+
+    <p class="overview-summary" id="floating-summary">
+      Choose a player to begin.
+    </p>
+  </div>
+</aside>
+原来的 decision-dialog 是出售和提交确认弹窗，保留，不要替换。
+<!-- Create or edit your manager -->
+<dialog
+  id="manager-dialog"
+  class="manager-dialog"
+  aria-labelledby="manager-dialog-title"
+  aria-describedby="manager-privacy"
+>
+  <form id="manager-profile-form">
+    <p class="eyebrow">YOUR CLUB. YOUR IDENTITY.</p>
+
+    <h2 id="manager-dialog-title">Create your manager</h2>
+
+    <p class="manager-dialog-intro">
+      Put yourself in the transfer room.
+    </p>
+
+    <div class="manager-preview">
+      <img
+        id="manager-preview-image"
+        src="./images/manager.png"
+        alt="Preview of your manager portrait"
+        width="160"
+        height="160"
+      >
+    </div>
+
+    <div class="manager-photo-actions">
+      <button
+        class="button secondary"
+        id="take-manager-photo"
+        type="button"
+      >
+        Take a photo
+      </button>
+
+      <button
+        class="button secondary"
+        id="upload-manager-photo"
+        type="button"
+      >
+        Upload photo
+      </button>
+    </div>
+
+    <input
+      id="manager-camera-input"
+      type="file"
+      accept="image/*"
+      capture="user"
+      hidden
+    >
+
+    <input
+      id="manager-upload-input"
+      type="file"
+      accept="image/*"
+      hidden
+    >
+
+    <p class="manager-photo-hint">
+      On phones, Take a photo may open your camera.
+      On computers, choose a photo from your files.
+      Portraits are cropped to a square automatically.
+    </p>
+
+    <label class="manager-name-label" for="manager-name-input">
+      Manager name
+    </label>
+
+    <input
+      id="manager-name-input"
+      class="manager-name-input"
+      type="text"
+      placeholder="Enter your name"
+      maxlength="30"
+      autocomplete="nickname"
+      required
+    >
+
+    <p
+      class="manager-profile-message"
+      id="manager-profile-message"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+    <p class="manager-privacy" id="manager-privacy">
+      Your name and photo are processed on this device and saved
+      only in this browser. You can replace them or restore the
+      default profile anytime.
+    </p>
+
+    <button
+      class="button primary manager-start-button"
+      id="save-manager-button"
+      type="submit"
+    >
+      Start managing
+    </button>
+
+    <div class="manager-secondary-actions">
+      <button
+        class="manager-text-button"
+        id="default-manager-button"
+        type="button"
+      >
+        Use default manager instead
+      </button>
+
+      <button
+        class="manager-text-button"
+        id="cancel-manager-button"
+        type="button"
+      >
+        Not now
+      </button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1283,3 +1283,357 @@ if (document.readyState === "loading") {
   initializeChallenge();
 }
 
+/* =========================
+   Manager profile
+========================= */
+
+(() => {
+  const PROFILE_KEY = "btt-manager-profile-v1";
+  const DEFAULT_PHOTO = "./images/manager.png";
+  const DEFAULT_NAME = "Northbridge Manager";
+
+  // Reject very large source files before decoding.
+  const MAX_FILE_SIZE = 10 * 1024 * 1024;
+
+  // Keep the saved image small enough for browser storage.
+  const PHOTO_SIZE = 400;
+
+  function initializeManagerProfile() {
+    const dialog = document.getElementById("manager-dialog");
+    const form = document.getElementById("manager-profile-form");
+
+    const displayPhoto = document.getElementById("manager-photo");
+    const displayName = document.getElementById("manager-display-name");
+
+    const preview = document.getElementById("manager-preview-image");
+    const nameInput = document.getElementById("manager-name-input");
+
+    const cameraInput = document.getElementById("manager-camera-input");
+    const uploadInput = document.getElementById("manager-upload-input");
+
+    const cameraButton = document.getElementById("take-manager-photo");
+    const uploadButton = document.getElementById("upload-manager-photo");
+
+    const saveButton = document.getElementById("save-manager-button");
+    const defaultButton = document.getElementById("default-manager-button");
+    const cancelButton = document.getElementById("cancel-manager-button");
+    const editButton = document.getElementById("edit-manager-button");
+
+    const message = document.getElementById("manager-profile-message");
+
+    const requiredElements = [
+      dialog,
+      form,
+      displayPhoto,
+      displayName,
+      preview,
+      nameInput,
+      cameraInput,
+      uploadInput,
+      cameraButton,
+      uploadButton,
+      saveButton,
+      defaultButton,
+      cancelButton,
+      editButton,
+      message
+    ];
+
+    if (requiredElements.some((element) => !element)) {
+      console.warn("Manager profile: required HTML elements are missing.");
+      return;
+    }
+
+    let profile = readProfile();
+    let draftPhoto = null;
+    let imageRequest = 0;
+    let processingImage = false;
+
+    function readProfile() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(PROFILE_KEY));
+
+        if (
+          !stored ||
+          typeof stored.name !== "string" ||
+          !stored.name.trim()
+        ) {
+          return null;
+        }
+
+        const validPhoto =
+          typeof stored.photo === "string" &&
+          stored.photo.startsWith("data:image/jpeg;base64,") &&
+          stored.photo.length < 1500000;
+
+        return {
+          name: stored.name.trim().slice(0, 30),
+          photo: validPhoto ? stored.photo : null
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function applyProfile() {
+      displayName.textContent = profile?.name || DEFAULT_NAME;
+      displayPhoto.src = profile?.photo || DEFAULT_PHOTO;
+    }
+
+    function setBusy(busy) {
+      processingImage = busy;
+
+      saveButton.disabled = busy;
+      cameraButton.disabled = busy;
+      uploadButton.disabled = busy;
+
+      saveButton.textContent = busy
+        ? "Preparing photo…"
+        : "Start managing";
+    }
+
+    function openProfile() {
+      // Invalidate any unfinished processing from an earlier opening.
+      imageRequest += 1;
+      setBusy(false);
+
+      draftPhoto = profile?.photo || null;
+
+      preview.src = draftPhoto || DEFAULT_PHOTO;
+      nameInput.value =
+        profile && profile.name !== DEFAULT_NAME ? profile.name : "";
+
+      cameraInput.value = "";
+      uploadInput.value = "";
+
+      nameInput.setCustomValidity("");
+      message.textContent = "";
+
+      if (!dialog.open) dialog.showModal();
+
+      nameInput.focus();
+    }
+
+    function closeProfile() {
+      imageRequest += 1;
+      setBusy(false);
+
+      dialog.close();
+      editButton.focus();
+    }
+
+    /*
+      Save only the resized JPEG and name.
+      If storage fails, retain the profile for this visit
+      and explain that it will not be remembered.
+    */
+    function commitProfile(nextProfile) {
+      profile = nextProfile;
+      applyProfile();
+
+      try {
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+        closeProfile();
+      } catch {
+        // Avoid silently restoring an older photo next time.
+        try {
+          localStorage.removeItem(PROFILE_KEY);
+        } catch {
+          // Some browser modes also block removal.
+        }
+
+        message.textContent =
+          "Your profile is active for this visit, but this browser " +
+          "could not save it. Select Not now to continue.";
+      }
+    }
+
+    /*
+      Decode the selected file, crop the centre square,
+      and produce a 400 × 400 JPEG.
+    */
+    function preparePhoto(file) {
+      return new Promise((resolve, reject) => {
+        const objectURL = URL.createObjectURL(file);
+        const image = new Image();
+
+        image.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = PHOTO_SIZE;
+            canvas.height = PHOTO_SIZE;
+
+            const context = canvas.getContext("2d");
+
+            if (!context || !image.naturalWidth || !image.naturalHeight) {
+              throw new Error("Unable to prepare this image.");
+            }
+
+            const cropSize = Math.min(
+              image.naturalWidth,
+              image.naturalHeight
+            );
+
+            const cropX = (image.naturalWidth - cropSize) / 2;
+            const cropY = (image.naturalHeight - cropSize) / 2;
+
+            // Fill transparent areas before exporting as JPEG.
+            context.fillStyle = "#e6f0f8";
+            context.fillRect(0, 0, PHOTO_SIZE, PHOTO_SIZE);
+
+            context.drawImage(
+              image,
+              cropX,
+              cropY,
+              cropSize,
+              cropSize,
+              0,
+              0,
+              PHOTO_SIZE,
+              PHOTO_SIZE
+            );
+
+            resolve(canvas.toDataURL("image/jpeg", 0.85));
+          } catch (error) {
+            reject(error);
+          } finally {
+            URL.revokeObjectURL(objectURL);
+          }
+        };
+
+        image.onerror = () => {
+          URL.revokeObjectURL(objectURL);
+
+          reject(
+            new Error(
+              "This image format could not be opened. Try a JPG or PNG."
+            )
+          );
+        };
+
+        image.src = objectURL;
+      });
+    }
+
+    async function handlePhotoSelection(event) {
+      const input = event.target;
+      const file = input.files?.[0];
+
+      // Let the user choose the same file again.
+      input.value = "";
+
+      if (!file) return;
+
+      message.textContent = "";
+
+      if (file.type && !file.type.startsWith("image/")) {
+        message.textContent = "Please choose an image file.";
+        return;
+      }
+
+      if (file.size > MAX_FILE_SIZE) {
+        message.textContent =
+          "Please choose a photo smaller than 10 MB.";
+        return;
+      }
+
+      const request = ++imageRequest;
+      setBusy(true);
+
+      try {
+        const photo = await preparePhoto(file);
+
+        // Ignore a result if the user has already closed the dialog.
+        if (request !== imageRequest || !dialog.open) return;
+
+        draftPhoto = photo;
+        preview.src = photo;
+      } catch (error) {
+        if (request !== imageRequest || !dialog.open) return;
+
+        message.textContent =
+          error.message || "Could not open this photo. Try another image.";
+      } finally {
+        if (request === imageRequest) {
+          setBusy(false);
+        }
+      }
+    }
+
+    cameraButton.addEventListener("click", () => {
+      cameraInput.click();
+    });
+
+    uploadButton.addEventListener("click", () => {
+      uploadInput.click();
+    });
+
+    cameraInput.addEventListener("change", handlePhotoSelection);
+    uploadInput.addEventListener("change", handlePhotoSelection);
+
+    nameInput.addEventListener("input", () => {
+      nameInput.setCustomValidity("");
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (processingImage) return;
+
+      const name = nameInput.value.trim();
+
+      if (!name) {
+        nameInput.setCustomValidity("Please enter your manager name.");
+        nameInput.reportValidity();
+        return;
+      }
+
+      nameInput.setCustomValidity("");
+
+      commitProfile({
+        name: name.slice(0, 30),
+        photo: draftPhoto
+      });
+    });
+
+    defaultButton.addEventListener("click", () => {
+      imageRequest += 1;
+      setBusy(false);
+
+      // Replaces the stored personal name and photo with defaults.
+      draftPhoto = null;
+      preview.src = DEFAULT_PHOTO;
+      nameInput.value = "";
+
+      commitProfile({
+        name: DEFAULT_NAME,
+        photo: null
+      });
+    });
+
+    cancelButton.addEventListener("click", closeProfile);
+    editButton.addEventListener("click", openProfile);
+
+    // Escape closes the dialog without saving draft changes.
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeProfile();
+    });
+
+    applyProfile();
+
+    // First visit only. Users can skip without creating a profile.
+    if (!profile) {
+      openProfile();
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initializeManagerProfile
+    );
+  } else {
+    initializeManagerProfile();
+  }
+})();

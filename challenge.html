@@ -51,17 +51,31 @@
           </p>
         </div>
 
-        <figure class="manager-card">
+  <figure class="manager-card">
   <img
+    id="manager-photo"
     src="./images/manager.png"
-    alt="Portrait of the fictional Northbridge FC manager"
+    alt="Your manager portrait"
     width="240"
     height="240"
   >
 
   <figcaption>
     <span class="manager-role">YOU ARE THE MANAGER</span>
-    <strong>Northbridge FC</strong>
+
+    <strong id="manager-display-name">
+      Northbridge Manager
+    </strong>
+
+    <span class="manager-club">Northbridge FC</span>
+
+    <button
+      class="manager-edit-button"
+      id="edit-manager-button"
+      type="button"
+    >
+      Edit profile
+    </button>
   </figcaption>
 </figure>
       </div>
@@ -499,5 +513,125 @@
     </p>
   </div>
 </aside>
+原来的 decision-dialog 是出售和提交确认弹窗，保留，不要替换。
+<!-- Create or edit your manager -->
+<dialog
+  id="manager-dialog"
+  class="manager-dialog"
+  aria-labelledby="manager-dialog-title"
+  aria-describedby="manager-privacy"
+>
+  <form id="manager-profile-form">
+    <p class="eyebrow">YOUR CLUB. YOUR IDENTITY.</p>
+
+    <h2 id="manager-dialog-title">Create your manager</h2>
+
+    <p class="manager-dialog-intro">
+      Put yourself in the transfer room.
+    </p>
+
+    <div class="manager-preview">
+      <img
+        id="manager-preview-image"
+        src="./images/manager.png"
+        alt="Preview of your manager portrait"
+        width="160"
+        height="160"
+      >
+    </div>
+
+    <div class="manager-photo-actions">
+      <button
+        class="button secondary"
+        id="take-manager-photo"
+        type="button"
+      >
+        Take a photo
+      </button>
+
+      <button
+        class="button secondary"
+        id="upload-manager-photo"
+        type="button"
+      >
+        Upload photo
+      </button>
+    </div>
+
+    <input
+      id="manager-camera-input"
+      type="file"
+      accept="image/*"
+      capture="user"
+      hidden
+    >
+
+    <input
+      id="manager-upload-input"
+      type="file"
+      accept="image/*"
+      hidden
+    >
+
+    <p class="manager-photo-hint">
+      On phones, Take a photo may open your camera.
+      On computers, choose a photo from your files.
+      Portraits are cropped to a square automatically.
+    </p>
+
+    <label class="manager-name-label" for="manager-name-input">
+      Manager name
+    </label>
+
+    <input
+      id="manager-name-input"
+      class="manager-name-input"
+      type="text"
+      placeholder="Enter your name"
+      maxlength="30"
+      autocomplete="nickname"
+      required
+    >
+
+    <p
+      class="manager-profile-message"
+      id="manager-profile-message"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+    <p class="manager-privacy" id="manager-privacy">
+      Your name and photo are processed on this device and saved
+      only in this browser. You can replace them or restore the
+      default profile anytime.
+    </p>
+
+    <button
+      class="button primary manager-start-button"
+      id="save-manager-button"
+      type="submit"
+    >
+      Start managing
+    </button>
+
+    <div class="manager-secondary-actions">
+      <button
+        class="manager-text-button"
+        id="default-manager-button"
+        type="button"
+      >
+        Use default manager instead
+      </button>
+
+      <button
+        class="manager-text-button"
+        id="cancel-manager-button"
+        type="button"
+      >
+        Not now
+      </button>
+    </div>
+  </form>
+</dialog>
 </body>
 </html>
