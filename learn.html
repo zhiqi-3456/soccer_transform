@@ -51,21 +51,25 @@
   </header>
 
   <main id="main">
+    <section class="learn-hero" aria-labelledby="learn-heading">
+      <div><p class="eyebrow">THE FOOTBALL FINANCE PLAYBOOK</p>
+      <h1 id="learn-heading">Read the game.<br><span>Understand the money.</span></h1>
+      <p class="lead">A clear guide to the decisions behind every signing.<br>Learn the basics, then take charge of your own squad.</p></div>
+      <div class="tactics-board" role="img" aria-label="Football pitch showing three connected decisions: income, spending and squad building.">
+        <div class="field-lines" aria-hidden="true"><span></span></div>
+        <span class="board-caption">OFF THE PITCH. PART OF THE GAME.</span>
+        <div class="tactic-node income"><b>01</b><span>Income</span></div>
+        <div class="tactic-node spending-node"><b>02</b><span>Spending</span></div>
+        <div class="tactic-node squad-node"><b>03</b><span>Your squad</span></div>
+      </div>
+    </section>
+    <nav class="lesson-nav" aria-label="On this page">
+      <a href="#rules">01 · The rules</a><a href="#spending">02 · Club costs</a>
+      <a href="#transfers">03 · A transfer example</a><a href="#terms">04 · Key terms</a><a href="#sources">Official sources ↗</a>
+    </nav>
     <!-- Introduction -->
     <section class="intro" id="rules">
-      <div class="intro-heading">
-        <p class="eyebrow">THE EXPLAINER · A QUICK READ</p>
-
-        <h1>
-          Understand<br>
-          <span>the rules.</span>
-        </h1>
-
-        <p class="lead">
-          Before you buy the player,<br>
-          understand the numbers.
-        </p>
-      </div>
+      <div class="intro-heading"><p class="eyebrow">01 / THE RULES</p><h2>Strong finances.<br>A stronger future.</h2><p class="section-intro">Start with the principle, before getting into the numbers.</p></div>
 
       <div class="principle">
         <p class="eyebrow">THE BIG IDEA</p>
@@ -105,14 +109,14 @@
     </aside>
 
     <!-- Main expenses -->
-    <section class="spending" aria-labelledby="spending-title">
+    <section id="spending" class="spending" aria-labelledby="spending-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">WHERE THE MONEY GOES</p>
+          <p class="eyebrow">02 / CLUB COSTS</p>
           <h2 id="spending-title">The costs behind the team.</h2>
         </div>
 
-        <p>Four things to look for in the accounts.</p>
+        <p>Four costs. One complete picture.</p>
       </div>
 
       <div class="cost-grid">
@@ -215,7 +219,7 @@
       aria-labelledby="example-title"
     >
       <div class="example-copy">
-        <p class="eyebrow">ONE PLAYER. TWO WAYS TO COUNT.</p>
+        <p class="eyebrow">03 / A TRANSFER EXAMPLE</p>
 
         <h2 id="example-title">
           What does a £40m<br>
@@ -223,13 +227,13 @@
         </h2>
 
         <p>
-          Lucas signs for five years and earns £5m a year.
+          An example player signs for five years and earns £5m a year.
           The club pays £20m of the fee this season and the
           remaining £20m later.
         </p>
 
         <p class="small">
-          Fictional teaching example. Excludes agents’ fees,
+          Separate from the Challenge player prices. Excludes agents’ fees,
           bonuses, taxes and other adjustments.
         </p>
       </div>
@@ -281,6 +285,17 @@
           </p>
         </div>
       </div>
+    </section>
+
+    <section class="terms-section" id="terms" aria-labelledby="terms-title">
+      <div class="section-heading"><div><p class="eyebrow">04 / KEY TERMS</p><h2 id="terms-title">Know what you are comparing.</h2></div><p>A quick reference for the transfer room.</p></div>
+      <dl class="terms-list">
+        <div><dt>Cash</dt><dd>Money available to pay bills. The game counts transfer payments due this season separately from annual accounting costs.</dd></div>
+        <div><dt>Amortisation</dt><dd>Spreading a transfer fee across accounting periods. In the example above, £40m over five years means £8m each year.</dd></div>
+        <div><dt>Book value</dt><dd>The player registration cost still recorded in the accounts after amortisation. It is different from a potential sale price.</dd></div>
+        <div><dt>Profit on a sale</dt><dd>Sale price minus remaining book value. Selling for £20m with a £12m book value creates £8m profit in this simplified example.</dd></div>
+        <div><dt>Annual financial room</dt><dd>The headroom in this game’s fictional annual budget. It is not the same as cash, and is not an official regulatory allowance.</dd></div>
+      </dl>
     </section>
 
     <!-- Official sources -->
@@ -370,8 +385,9 @@
       </p>
 
       <p>
-        The target signing uses £25m cash this season and has
-        £13m annual cost. Sales happen at the start of the season,
+        The separate lesson example uses £25m cash this season and has
+        £13m annual cost. Challenge players have different prices;
+        costs are added together when you select multiple signings. Sales happen at the start of the season,
         with immediate receipts and a full year of wages saved.
         Sale profit equals sale price minus remaining book value.
         The model excludes agents’ fees, taxes, replacement players,

@@ -650,3 +650,43 @@ main,
     scroll-behavior: auto;
   }
 }
+
+/* Learn page: guided reading layout */
+main { max-width:1120px; }
+.learn-hero { display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding:42px 0 30px; }
+.learn-hero h1 {font-size:clamp(36px,4.5vw,60px);line-height:1.07;letter-spacing:-.04em;margin:0;color:#37003c;}
+.learn-hero h1 span {color:#347ba9;}
+.learn-hero .lead {font-size:17px;margin-top:20px;}
+.tactics-board {position:relative;height:245px;background:repeating-linear-gradient(90deg,#dfedf5 0,#dfedf5 48px,#d8e9f2 48px,#d8e9f2 96px);border-radius:20px;overflow:hidden;border:1px solid #c6dce9;}
+.field-lines {position:absolute;inset:28px 20px;border:2px solid #abc9da;}
+.field-lines:before {content:'';position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #abc9da;}
+.field-lines:after {content:'';position:absolute;left:50%;top:50%;width:76px;height:76px;transform:translate(-50%,-50%);border:2px solid #abc9da;border-radius:50%;}
+.board-caption {position:absolute;bottom:9px;width:100%;text-align:center;font-size:10px;letter-spacing:.1em;color:#42637b;}
+.tactic-node {position:absolute;text-align:center;z-index:1;}
+.tactic-node b {display:grid;place-items:center;width:42px;height:42px;margin:auto;background:#1c2c5b;color:white;border:3px solid white;border-radius:50%;font-size:14px;box-shadow:0 3px 8px #1c2c5b18;}
+.tactic-node span {display:block;background:white;padding:4px 10px;border-radius:6px;margin-top:5px;font-size:12px;color:#1c2c5b;font-weight:700;}
+.income {left:10%;top:42%;}.spending-node {left:40%;top:17%;}.squad-node {right:8%;top:46%;}.squad-node b {background:#37003c;}
+.lesson-nav {display:flex;flex-wrap:wrap;gap:8px;padding:14px 0;border-top:1px solid #d7e2ed;border-bottom:1px solid #d7e2ed;}
+.lesson-nav a {padding:11px 14px;background:white;border:1px solid #d7e2ed;border-radius:8px;color:#1c2c5b;font-size:13px;font-weight:700;text-decoration:none;}
+.lesson-nav a:hover {background:#e6f0f8;}
+#rules,#spending,#transfers,#terms,#sources {scroll-margin-top:24px;}
+.intro {grid-template-columns:.7fr 1.3fr;gap:36px;padding:42px 0 24px;align-items:start;}
+.intro-heading h2 {font-size:30px;line-height:1.2;letter-spacing:-.03em;}
+.section-intro {margin-top:14px;font-size:15px;line-height:1.7;max-width:30ch;}
+.principle {background:white;border:1px solid #d7e2ed;border-left:4px solid #6cabdd;border-radius:12px;padding:24px;}
+.principle .eyebrow {margin-bottom:10px;}.principle h2 {font-size:23px;}.principle p {font-size:15px;line-height:1.7;}
+.rule-note {gap:16px;}.rule-note p {max-width:85ch;}
+.spending,.terms-section,.sources {padding-top:44px;}
+.section-heading h2 {font-size:30px;letter-spacing:-.03em;}
+.cost-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;counter-reset:cost;}
+.cost-card {height:auto;min-height:0;align-self:start;padding:24px;background:#fff;border-radius:14px;counter-increment:cost;}
+.cost-card .category:before {content:counter(cost,decimal-leading-zero) ' / ';color:#347ba9;}
+.cost-card h3 {margin:12px 0;font-size:23px;}.cost-card > p {font-size:15px;line-height:1.7;max-width:58ch;}
+.cost-card details {margin-top:18px;}.cost-card summary {min-height:44px;padding:10px 0;font-size:14px;}
+.example {align-items:start;gap:28px;padding:28px;}.example h2 {font-size:30px;}.example-copy > p {font-size:15px;line-height:1.7;}.example-copy > p.small {font-size:12px;}
+.terms-list {margin:0;border-top:1px solid #d7e2ed;}
+.terms-list > div {display:grid;grid-template-columns:220px 1fr;gap:24px;padding:20px 8px;border-bottom:1px solid #d7e2ed;}
+.terms-list dt {font-size:16px;font-weight:700;color:#37003c;}.terms-list dd {margin:0;font-size:15px;line-height:1.7;color:#59677e;}
+.source-link {background:white;border:1px solid #d7e2ed;border-radius:12px;padding:22px;}.source-link h3 {font-size:21px;}
+.next-step {margin-top:36px;}.next-step h2 {font-size:28px;}
+@media(max-width:760px){.learn-hero{grid-template-columns:1fr;gap:24px;padding-top:28px;}.tactics-board{height:200px;}.intro{grid-template-columns:1fr;gap:18px;}.section-intro{max-width:none;}.cost-grid{grid-template-columns:1fr;}.terms-list>div{grid-template-columns:1fr;gap:8px;}.example{grid-template-columns:1fr;padding:20px;}.section-heading{align-items:start;}.lesson-nav a{flex:1 1 140px;}.rule-note{flex-direction:column;gap:8px;}}
