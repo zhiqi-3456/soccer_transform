@@ -358,7 +358,7 @@ main {
   min-height: 0;
 
   object-fit: contain;
-  object-position: center;
+  object-position: center bottom;
 
   filter: drop-shadow(0 10px 8px #1c2c5b12);
 }
