@@ -6,14 +6,19 @@ const PLAYER_PORTRAITS = {
   lucas: "./images/player-portraits/lucas-moreno.png",
   ethan: "./images/player-portraits/ethan-brooks.png",
   mateo: "./images/player-portraits/mateo-silva.png",
+  james: "./images/player-portraits/james-carter.png",
+  leo: "./images/player-portraits/leo-martins.png",
+  ryan: "./images/player-portraits/ryan-shaw.png",
 
   reed: "./images/player-portraits/alex-reed.png",
   costa: "./images/player-portraits/daniel-costa.png",
   walker: "./images/player-portraits/sam-walker.png",
   park: "./images/player-portraits/noah-park.png",
-  bennett: "./images/player-portraits/oliver-bennett.png"
+  bennett: "./images/player-portraits/oliver-bennett.png",
+  hughes: "./images/player-portraits/ben-hughes.png",
+  evans: "./images/player-portraits/max-evans.png",
+  cole: "./images/player-portraits/jamie-cole.png"
 };
-
 /* =========================
    Six transfer targets
    All financial figures are GBP millions.
