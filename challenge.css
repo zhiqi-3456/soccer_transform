@@ -1105,3 +1105,158 @@ dialog::backdrop {
     grid-column: auto;
   }
 }
+
+/* ---------- Player ratings ---------- */
+
+.rating-badge {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 0;
+}
+
+.rating-badge strong {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--purple);
+  color: white;
+  font-size: 22px;
+}
+
+.rating-badge span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.squad-rating {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #e5eef8;
+  color: var(--purple);
+  font-weight: 700;
+}
+
+/* ---------- Team strength ---------- */
+
+.team-panel {
+  margin-top: 30px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+
+.team-rating-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.rating-stat {
+  padding: 22px;
+  border-radius: 12px;
+  background: #f1f6fb;
+}
+
+.rating-stat > span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.rating-stat > strong {
+  display: block;
+  margin: 10px 0;
+  color: var(--purple);
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.current-rating {
+  background: #e6f1fa;
+}
+
+.rating-stat > .status.good {
+  color: var(--green);
+}
+
+.rating-stat > .status.bad {
+  color: var(--red);
+}
+
+.team-feedback {
+  margin-top: 20px;
+  color: var(--navy);
+  font-size: 14px;
+}
+
+.rating-help {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.rating-help p {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.result-checks {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lineup-list {
+  display: grid;
+  gap: 10px;
+}
+
+.lineup-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 16px;
+  border-radius: 8px;
+  background: #f1f6fb;
+  font-size: 14px;
+}
+
+.lineup-list strong {
+  color: var(--purple);
+}
+
+@media (max-width: 1050px) {
+  .result-checks {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .team-panel {
+    padding: 22px;
+  }
+
+  .team-rating-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-checks {
+    grid-template-columns: 1fr;
+  }
+
+  /* Four numeric fields now appear in each mobile player row. */
+  .squad-table tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

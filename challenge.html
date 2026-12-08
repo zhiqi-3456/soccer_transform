@@ -60,14 +60,15 @@
       <section class="mission" aria-labelledby="mission-title">
         <div>
           <p class="eyebrow">YOUR MISSION</p>
-          <h2 id="mission-title">Three conditions. One decision.</h2>
+          <h2 id="mission-title">Build a stronger, sustainable team.</h2>
         </div>
 
         <ul>
-          <li>Sign one of the three transfer targets.</li>
-          <li>Keep projected cash at £0m or above.</li>
-          <li>Keep annual financial room at £0m or above.</li>
-        </ul>
+  <li>Sign one of the three transfer targets.</li>
+  <li>Keep projected cash at £0m or above.</li>
+  <li>Keep annual financial room at £0m or above.</li>
+  <li>Reach a team rating of at least 80.0.</li>
+</ul>
       </section>
 
       <!-- CLUB FINANCES -->
@@ -195,6 +196,7 @@
               <thead>
                 <tr>
                   <th scope="col">Player</th>
+                  <th scope="col">Rating</th>
                   <th scope="col">Sale offer</th>
                   <th scope="col">Book value</th>
                   <th scope="col">Wages / year</th>
@@ -218,6 +220,63 @@
           </details>
         </div>
       </section>
+      <!-- LIVE TEAM STRENGTH -->
+<section class="team-panel" aria-labelledby="team-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">MORE THAN BALANCING THE BOOKS</p>
+      <h2 id="team-title">Can this team compete?</h2>
+    </div>
+
+    <p class="small">
+      Financial stability matters. So does the team you leave behind.
+    </p>
+  </div>
+
+  <div class="team-rating-grid">
+    <div class="rating-stat">
+      <span>Starting team rating</span>
+      <strong>78.6</strong>
+    </div>
+
+    <div class="rating-stat current-rating">
+      <span>Your projected rating</span>
+      <strong id="team-rating-value">78.6</strong>
+      <span id="team-rating-change">No change</span>
+    </div>
+
+    <div class="rating-stat">
+      <span>Board’s minimum</span>
+      <strong>80.0</strong>
+      <span class="status bad" id="team-rating-status">
+        ! Below target
+      </span>
+    </div>
+  </div>
+
+  <p class="team-feedback" id="team-feedback">
+    Improve the squad while staying within the financial limits.
+  </p>
+
+  <details class="rating-help">
+    <summary>How is team rating calculated?</summary>
+
+    <p>
+      Team rating is the average of five squad slots.
+      Each sold player is replaced by a 68-rated academy player.
+      Your new signing replaces the lowest-rated player in that
+      updated lineup.
+    </p>
+
+    <p>
+      A retained player replaced in the lineup stays at the club:
+      you receive no sale income and still pay their wages.
+      Academy players are assumed to be already funded.
+      This simplified model does not account for positions,
+      chemistry or injuries.
+    </p>
+  </details>
+</section>
 
       <!-- LIVE FINANCIAL FEEDBACK -->
       <section class="financial-panel" aria-labelledby="financial-title">
@@ -318,9 +377,10 @@
       </p>
 
       <p>
-        The verdict measures the three stated mission conditions.
-        It does not assess real managerial ability or sporting performance.
-      </p>
+  The verdict checks four game conditions, including a simplified
+  team-rating target. It does not assess real managerial ability
+  or predict actual match results.
+</p>
     </details>
   </main>
 

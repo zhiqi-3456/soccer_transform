@@ -11,7 +11,7 @@
 };
 
 /* =========================
-   Three transfer targets
+   Transfer targets
 ========================= */
 
 const targets = [
@@ -20,36 +20,35 @@ const targets = [
     name: "Lucas Moreno",
     position: "Striker",
     age: 24,
-    fee: 40,
+    rating: 86,
+    fee: 60,
     years: 5,
-    wages: 5,
-    paymentNow: 20
+    wages: 7,
+    paymentNow: 30
   },
   {
     id: "ethan",
     name: "Ethan Brooks",
     position: "Midfielder",
     age: 26,
-    fee: 30,
+    rating: 83,
+    fee: 40,
     years: 5,
-    wages: 6,
-    paymentNow: 15
+    wages: 5,
+    paymentNow: 24
   },
   {
     id: "mateo",
     name: "Mateo Silva",
     position: "Defender",
     age: 23,
+    rating: 85,
     fee: 50,
     years: 5,
-    wages: 4,
-    paymentNow: 25
+    wages: 6,
+    paymentNow: 28
   }
 ];
-
-/* =========================
-   Five squad players
-========================= */
 
 const squad = [
   {
@@ -57,26 +56,29 @@ const squad = [
     name: "Alex Reed",
     position: "Midfielder",
     age: 27,
-    offer: 25,
-    bookValue: 10,
-    wages: 3
+    rating: 82,
+    offer: 24,
+    bookValue: 14,
+    wages: 4
   },
   {
     id: "costa",
     name: "Daniel Costa",
     position: "Defender",
     age: 25,
-    offer: 12,
-    bookValue: 8,
-    wages: 2
+    rating: 79,
+    offer: 18,
+    bookValue: 10,
+    wages: 3
   },
   {
     id: "walker",
     name: "Sam Walker",
     position: "Forward",
     age: 29,
-    offer: 18,
-    bookValue: 6,
+    rating: 81,
+    offer: 22,
+    bookValue: 12,
     wages: 4
   },
   {
@@ -84,24 +86,36 @@ const squad = [
     name: "Noah Park",
     position: "Winger",
     age: 22,
-    offer: 8,
-    bookValue: 7,
-    wages: 1
+    rating: 76,
+    offer: 12,
+    bookValue: 8,
+    wages: 2
   },
   {
     id: "bennett",
     name: "Oliver Bennett",
     position: "Goalkeeper",
     age: 30,
+    rating: 75,
     offer: 10,
-    bookValue: 4,
+    bookValue: 5,
     wages: 2
   }
 ];
 
+const ACADEMY_RATING = 68;
+const REQUIRED_TEAM_RATING = 80;
+
+const STARTING_TEAM_RATING =
+  squad.reduce((sum, player) => sum + player.rating, 0) / squad.length;
+
+function formatRating(value) {
+  return value.toFixed(1);
+}
+
 const STARTING_CASH = 35;
 const STARTING_ROOM = 10;
-const STORAGE_KEY = "btt-three-target-challenge-v1";
+const STORAGE_KEY = "btt-rating-challenge-v2";
 
 const $ = (id) => document.getElementById(id);
 const dialog = $("decision-dialog");
@@ -183,6 +197,7 @@ function calculate(currentPlan = plan) {
     return currentPlan.sales.includes(player.id);
   });
 
+  // Financial calculations.
   const saleReceipts = soldPlayers.reduce((sum, player) => {
     return sum + player.offer;
   }, 0);
@@ -203,6 +218,47 @@ function calculate(currentPlan = plan) {
     ? target.paymentNow + target.wages
     : 0;
 
+  const cash =
+    STARTING_CASH - cashCost + saleReceipts + wagesSaved;
+
+  const room =
+    STARTING_ROOM - annualCost + saleProfit + wagesSaved;
+
+  // Sporting calculations:
+  // each sold player is replaced by a 68-rated academy player.
+  const lineup = squad.map((player) => {
+    const sold = currentPlan.sales.includes(player.id);
+
+    return {
+      name: sold ? "Academy replacement" : player.name,
+      rating: sold ? ACADEMY_RATING : player.rating
+    };
+  });
+
+  let replacedPlayer = null;
+
+  // The signing takes the weakest available slot.
+  if (target) {
+    let weakestIndex = 0;
+
+    for (let index = 1; index < lineup.length; index++) {
+      if (lineup[index].rating < lineup[weakestIndex].rating) {
+        weakestIndex = index;
+      }
+    }
+
+    replacedPlayer = { ...lineup[weakestIndex] };
+
+    lineup[weakestIndex] = {
+      name: target.name,
+      rating: target.rating
+    };
+  }
+
+  const teamRating =
+    lineup.reduce((sum, player) => sum + player.rating, 0) /
+    lineup.length;
+
   return {
     target,
     soldPlayers,
@@ -211,12 +267,16 @@ function calculate(currentPlan = plan) {
     wagesSaved,
     annualCost,
     cashCost,
+    cash,
+    room,
 
-    cash:
-      STARTING_CASH - cashCost + saleReceipts + wagesSaved,
+    lineup,
+    replacedPlayer,
+    teamRating,
+    ratingChange: teamRating - STARTING_TEAM_RATING,
 
-    room:
-      STARTING_ROOM - annualCost + saleProfit + wagesSaved
+    // Evaluate the actual value, not the rounded display.
+    sportingPassed: teamRating >= REQUIRED_TEAM_RATING
   };
 }
 
@@ -294,6 +354,10 @@ function buildTargets() {
         ${avatarMarkup(player, true)}
 
         <h3>${player.name}</h3>
+        <div class="rating-badge">
+  <strong>${player.rating}</strong>
+  <span>PLAYER RATING</span>
+</div>
         <p class="target-subtitle">${player.position} · Age ${player.age}</p>
 
         <dl class="target-stats">
@@ -380,6 +444,8 @@ function buildSquad() {
           </div>
         </td>
 
+        <td data-label="Rating">
+  <span class="squad-rating">${player.rating}</span></td>
         <td data-label="Sale offer">${money(player.offer)}</td>
         <td data-label="Book value">${money(player.bookValue)}</td>
         <td data-label="Wages / year">${money(player.wages)}</td>
@@ -508,25 +574,51 @@ function renderPlan() {
     `${signingCount} signing${signingCount === 1 ? "" : "s"} · ` +
     `${saleCount} sale${saleCount === 1 ? "" : "s"}`;
 
-  if (!result.target) {
-    $("plan-feedback").textContent =
-      "Choose one transfer target to complete the board’s signing mission.";
-  } else if (result.cash < 0 || result.room < 0) {
-    $("plan-feedback").textContent =
-      "This plan exceeds a financial limit. Preview a player sale " +
-      "or compare another transfer target.";
-  } else {
-    $("plan-feedback").textContent =
-      "All three mission conditions are met. Consider the squad " +
-      "players you are giving up before submitting.";
+  // Update team strength.
+$("team-rating-value").textContent =
+  formatRating(result.teamRating);
+
+const change = result.ratingChange;
+
+$("team-rating-change").textContent =
+  Math.abs(change) < 0.001
+    ? "No change"
+    : `${change > 0 ? "+" : ""}${formatRating(change)} from the starting squad`;
+
+$("team-rating-status").className =
+  `status ${result.sportingPassed ? "good" : "bad"}`;
+
+$("team-rating-status").textContent =
+  result.sportingPassed
+    ? "✓ Team target met"
+    : "! Below team target";
+
+$("team-feedback").textContent =
+  result.sportingPassed
+    ? "Your projected lineup meets the board’s strength target."
+    : `You need ${formatRating(
+        REQUIRED_TEAM_RATING - result.teamRating
+      )} more rating points. Reconsider who you sell or who you sign.`;
+
+// Combined financial and sporting feedback.
+if (!result.target) {
+  $("plan-feedback").textContent =
+    "Choose a transfer target, then balance the financial and sporting impact.";
+} else if (result.cash < 0 || result.room < 0) {
+  $("plan-feedback").textContent =
+    "Your plan exceeds a financial limit. A sale may help, " +
+    "but check what it does to team strength.";
+} else if (!result.sportingPassed) {
+  $("plan-feedback").textContent =
+    "The finances work, but the team is below 80.0. " +
+    "You may have sold too much quality.";
+} else {
+  $("plan-feedback").textContent =
+    "All four conditions are met: a signing, affordable cash payments, " +
+    "annual financial room and sufficient team strength.";
   }
-
-  $("announcement").textContent =
-    `Plan updated. Signing: ${result.target?.name || "none"}. ` +
-    `Cash: ${money(result.cash)}. Annual room: ${money(result.room)}.`;
-
-  savePlan();
 }
+
 
 /* =========================
    Dialog helpers
@@ -688,8 +780,10 @@ $("submit-button").addEventListener("click", () => {
     "Send your plan to the board?",
     `
       <p>
-        Your verdict depends on completing a signing and meeting
-        both financial conditions.
+        <p>
+      The board will assess your signing, cash budget,
+      annual financial room and projected team strength.
+</p>
       </p>
 
       <dl class="dialog-stats">
@@ -711,6 +805,11 @@ $("submit-button").addEventListener("click", () => {
         <div>
           <dt>Annual financial room</dt>
           <dd>${money(result.room)}</dd>
+        </div>
+
+        <div>
+          <dt>Projected team rating</dt>
+          <dd>${formatRating(result.teamRating)} / minimum 80.0</dd>
         </div>
       </dl>
 
@@ -737,79 +836,96 @@ function showResults() {
   const hasSigning = Boolean(result.target);
   const cashPassed = result.cash >= 0;
   const roomPassed = result.room >= 0;
+  const sportingPassed = result.sportingPassed;
 
-  const qualified = hasSigning && cashPassed && roomPassed;
+  const qualified =
+    hasSigning &&
+    cashPassed &&
+    roomPassed &&
+    sportingPassed;
 
   const checks = [
     {
       passed: hasSigning,
       title: "Complete a signing",
       description: hasSigning
-        ? `${result.target.name} is included in your plan.`
-        : "The board asked for one signing, but no target was selected."
+        ? `${result.target.name} joins your projected lineup.`
+        : "You did not select a transfer target."
     },
     {
       passed: cashPassed,
-      title: "Stay within the cash budget",
+      title: "Protect the cash budget",
       description: cashPassed
-        ? `You finish with ${money(result.cash)} projected cash.`
-        : `Your plan has a cash shortfall of ${money(-result.cash)}.`
+        ? `Projected cash remaining: ${money(result.cash)}.`
+        : `Cash shortfall: ${money(-result.cash)}.`
     },
     {
       passed: roomPassed,
       title: "Respect the annual limit",
       description: roomPassed
-        ? `You retain ${money(result.room)} of annual financial room.`
-        : `You exceed the scenario limit by ${money(-result.room)}.`
+        ? `Annual financial room: ${money(result.room)}.`
+        : `Your plan is ${money(-result.room)} over the limit.`
+    },
+    {
+      passed: sportingPassed,
+      title: "Build a competitive team",
+      description:
+        `Projected rating: ${formatRating(result.teamRating)}. ` +
+        `The board requires ${formatRating(REQUIRED_TEAM_RATING)}.`
     }
   ];
 
   const explanations = [];
 
   if (result.target) {
-    const target = result.target;
-
     explanations.push(
-      `${target.name} adds ${money(result.annualCost)} in annual costs: ` +
-      `${money(target.fee / target.years)} amortisation plus ` +
-      `${money(target.wages)} wages. The signing uses ` +
-      `${money(result.cashCost)} cash this season.`
+      `${result.target.name} has a player rating of ` +
+      `${result.target.rating}, costs ${money(result.annualCost)} ` +
+      `per year in this model and uses ${money(result.cashCost)} ` +
+      "cash this season."
     );
 
     explanations.push(
-      `${money(target.fee - target.paymentNow)} of the transfer fee ` +
-      "remains payable later. This game does not assess future-season affordability."
+      `The signing takes the slot occupied by ` +
+      `${result.replacedPlayer.name} ` +
+      `(${result.replacedPlayer.rating} rating) in the updated lineup.`
     );
   } else {
     explanations.push(
-      "You avoided the new transfer costs, but did not complete " +
-      "the board’s signing mission."
+      "You avoided a new signing’s costs, but did not complete " +
+      "the board’s transfer objective."
     );
   }
 
   if (result.soldPlayers.length) {
     explanations.push(
-      `Your sales generate ${money(result.saleReceipts)} in cash receipts, ` +
-      `${money(result.saleProfit)} in sale profit and ` +
+      `You sold ${result.soldPlayers.map(player => {
+        return `${player.name} (${player.rating} rating)`;
+      }).join(", ")}. Sales generate ${money(result.saleReceipts)} ` +
+      `in receipts, ${money(result.saleProfit)} in profit and ` +
       `${money(result.wagesSaved)} in annual wage savings.`
     );
 
     explanations.push(
-      "You give up " +
-      result.soldPlayers.map((player) => player.name).join(", ") +
-      ". Consider the sporting consequences as well as the numbers."
-    );
-  } else {
-    explanations.push(
-      "You made no player sales, so no sale profit or wage savings " +
-      "offset the new signing."
+      "Each sale creates a 68-rated academy replacement. " +
+      "One new signing can replace only one slot, so selling " +
+      "several players may leave the team weaker."
     );
   }
 
   if (!roomPassed) {
     explanations.push(
-      `Find at least ${money(-result.room)} more annual room by comparing ` +
-      "sale profits and wage savings, or choose a different transfer target."
+      `Find at least ${money(-result.room)} more annual financial room. ` +
+      "Compare each player’s sale profit and wages saved."
+    );
+  }
+
+  if (!sportingPassed) {
+    explanations.push(
+      `The team finishes ${formatRating(
+        REQUIRED_TEAM_RATING - result.teamRating
+      )} points below the required rating. Keep more existing quality, ` +
+      "sell a different player or select a stronger target."
     );
   }
 
@@ -826,16 +942,16 @@ function showResults() {
       <p>
         ${
           qualified
-            ? "You secured a transfer target and met both financial conditions. " +
-              "The board approves your plan."
-            : "Your plan missed one or more mission conditions. " +
-              "Review the feedback and try another decision."
+            ? "You balanced the books and built a team strong enough " +
+              "to meet the board’s expectations."
+            : "Your plan failed one or more financial or sporting conditions. " +
+              "Review the feedback and revise your decision."
         }
       </p>
     </div>
 
     <div class="result-checks">
-      ${checks.map((check) => `
+      ${checks.map(check => `
         <article class="result-check">
           <span class="status ${check.passed ? "good" : "bad"}">
             ${check.passed ? "✓ Passed" : "! Not met"}
@@ -848,11 +964,27 @@ function showResults() {
     </div>
 
     <section class="result-explanation">
-      <p class="eyebrow">WHAT YOUR DECISION CHANGED</p>
+      <p class="eyebrow">YOUR PROJECTED LINEUP</p>
+      <h2>
+        Team rating: ${formatRating(result.teamRating)}
+      </h2>
+
+      <div class="lineup-list">
+        ${result.lineup.map(player => `
+          <div>
+            <span>${player.name}</span>
+            <strong>${player.rating}</strong>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+
+    <section class="result-explanation">
+      <p class="eyebrow">THE TRADE-OFFS BEHIND YOUR PLAN</p>
       <h2>Here’s why.</h2>
 
       <ul>
-        ${explanations.map((text) => `<li>${text}</li>`).join("")}
+        ${explanations.map(text => `<li>${text}</li>`).join("")}
       </ul>
     </section>
 
@@ -877,7 +1009,6 @@ function showResults() {
   $("revise-button").addEventListener("click", () => {
     $("result-screen").hidden = true;
     $("game-screen").hidden = false;
-
     $("submit-button").focus();
   });
 
