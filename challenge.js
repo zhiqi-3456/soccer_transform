@@ -514,6 +514,7 @@ function buildTargets() {
           ${player.position} · Age ${player.age}
         </p>
 
+        <button type="button" class="target-detail-button" data-player-details="${player.id}" aria-label="View details for ${player.name}">Details</button>
         <div class="player-profile">
   <span class="profile-tag">${player.profile}</span>
   <p>${player.scouting}</p>
@@ -570,6 +571,33 @@ function buildTargets() {
       </article>
     `;
   }).join("");
+
+  document.querySelectorAll("[data-player-details]").forEach(button => {
+    button.addEventListener("click", () => {
+      const player = targets.find(p => p.id === button.dataset.playerDetails);
+      const selected = plan.signings.includes(player.id);
+      openDialog(player.name, `
+        <p>${player.position} · Age ${player.age} · Rating ${player.rating}</p>
+        <p><strong>${player.profile || "Transfer target"}</strong></p>
+        <p>${player.scouting || ""}</p>
+        <dl class="dialog-stats">
+          <div><dt>Transfer fee</dt><dd>${money(player.fee)}</dd></div>
+          <div><dt>Contract</dt><dd>${player.years} years</dd></div>
+          <div><dt>Annual wages</dt><dd>${money(player.wages)}</dd></div>
+          <div><dt>Fee paid this season</dt><dd>${money(player.paymentNow)}</dd></div>
+          <div><dt>Total cash this season</dt><dd>${money(player.paymentNow + player.wages)}</dd></div>
+          <div><dt>Total annual cost</dt><dd>${money(player.fee / player.years + player.wages)}</dd></div>
+          <div><dt>Transfer fee due later</dt><dd>${money(player.fee - player.paymentNow)}</dd></div>
+        </dl>`, [
+          {label:"Back to players"},
+          {label:selected ? "Remove signing" : "Add signing",primary:true,run:()=>{
+            plan.signings = plan.signings.includes(player.id)
+              ? plan.signings.filter(id=>id!==player.id) : [...plan.signings,player.id];
+            renderPlan();
+          }}
+        ]);
+    });
+  });
 
   document.querySelectorAll("[data-target]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -936,7 +964,7 @@ function previewSale(player) {
         </div>
 
         <div>
-          <dt>Sale profit</dt>
+          <dt>Remaining book value</dt><dd>${money(player.bookValue)}</dd></div><div><dt>Sale profit</dt>
           <dd>${money(player.offer - player.bookValue)}</dd>
         </div>
 

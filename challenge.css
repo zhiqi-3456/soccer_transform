@@ -1823,3 +1823,39 @@ dialog.manager-dialog::backdrop {
     font-size: 27px;
   }
 }
+
+/* Challenge arena theme and mobile player browser */
+:root {--purple:#142b46;--blue:#176e80;}
+body {background:#eef3f5;}
+.page-heading {background:repeating-linear-gradient(90deg,#142b46 0,#142b46 80px,#172f4b 80px,#172f4b 160px);padding:30px;border-radius:22px;margin-top:24px;color:#edf5fa;}
+.page-heading h1 {color:#fff;}.page-heading h1 span {color:#a6e4c0;}.page-heading .eyebrow,.page-heading .description {color:#cbdce9;}
+.mission {background:#e1f0e7;border:1px solid #c2dcca;}
+.button.primary {background:#142b46;color:white;border-color:#142b46;}.button.primary:hover {background:#25486b;}
+.target-card.is-selected {border-color:#27754c;box-shadow:0 0 0 2px #27754c;background:#f0f8f3;}
+.target-card.is-selected .selection-label {color:#21633e;}
+.rating-badge {background:#142b46;color:white;}.rating-badge strong,.rating-badge span {color:inherit;}
+.live-overview {border-top-color:#27754c;}.target-detail-button {display:none;}
+dialog {max-height:calc(100dvh - 32px);overflow-y:auto;}
+@media(max-width:760px){
+.header,main,.footer {width:calc(100% - 24px);}
+.page-heading {padding:20px;gap:16px;}.page-heading h1 {font-size:36px;}.page-heading .description {font-size:14px;}
+.page-heading .manager-card {width:150px;padding:7px;}.page-heading .manager-card img {max-height:110px;object-fit:cover;}.manager-card figcaption {padding:8px 2px 2px;}
+.target-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch;}
+.target-card {padding:10px 6px;border-radius:12px;min-width:0;display:flex;flex-direction:column;align-items:stretch;text-align:center;}
+.target-topline {display:block;margin-bottom:8px;}.target-topline .position-tag {display:none;}.selection-label {font-size:10px;line-height:1.4;display:block;min-height:28px;}
+.target-card .target-avatar {width:58px;height:58px;margin:0 auto 8px;flex-shrink:0;}
+.target-card h3 {font-size:14px;line-height:1.2;letter-spacing:-.02em;min-height:34px;margin:0 0 8px;overflow-wrap:normal;}
+.target-card .rating-badge {display:flex;justify-content:center;gap:4px;width:fit-content;margin:0 auto 6px;padding:4px 7px;border-radius:7px;}.target-card .rating-badge strong {font-size:17px;}.target-card .rating-badge span {font-size:0;}.target-card .rating-badge span:after {content:'OVR';font-size:9px;}
+.target-card .target-subtitle {font-size:11px;line-height:1.4;margin:0 0 7px;min-height:32px;}
+.target-card .player-profile,.target-card .target-stats,.target-card .target-impact,.target-card > .small {display:none;}
+.target-detail-button {display:block;background:#edf3f8;color:#142b46;border:1px solid #d1dfeb;border-radius:7px;font-size:12px;min-height:44px;padding:6px 2px;margin-top:auto;}
+.target-card .target-button {min-height:44px;width:100%;padding:6px 2px;font-size:11px;line-height:1.25;margin-top:6px;border-radius:7px;white-space:normal;}
+.squad-table tbody {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px;}
+.squad-table tr {display:flex;flex-direction:column;gap:7px;min-width:0;padding:10px 6px;border:1px solid #d7e2ed;border-radius:12px;text-align:center;background:white;}
+.squad-table .player-identity {display:flex;flex-direction:column;gap:6px;align-items:center;}.squad-table .player-identity strong {display:block;font-size:13px;line-height:1.25;min-height:33px;}.squad-table .player-identity small {font-size:10px;line-height:1.4;min-height:28px;}
+.squad-table td[data-label="Book value"],.squad-table td[data-label="Wages / year"] {display:none;}
+.squad-table td[data-label="Rating"]:before {display:none;}.squad-table .squad-rating {padding:3px 8px;font-size:15px;}
+.squad-table td[data-label="Sale offer"] {font-size:13px;}.squad-table td[data-label="Sale offer"]:before {font-size:10px;margin:0;}
+.squad-table td:last-child {margin-top:auto;}.squad-table .sale-button {min-height:44px;padding:6px 2px;font-size:11px;line-height:1.3;}
+.squad-section .table-scroll {overflow:visible;}.squad-table {width:100%;min-width:0;}
+}
